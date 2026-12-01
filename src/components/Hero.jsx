@@ -3,94 +3,131 @@ import { Download, ArrowRight, Mail } from 'lucide-react'
 
 const Hero = () => {
     const buttonVariants = {
-        rest: { scale: 1 },
+        rest: { scale: 1, y: 0 },
         hover: {
-            scale: 1.05,
-            transition: { type: "spring", stiffness: 400, damping: 10 }
-        }
+            scale: 1.03,
+            y: -2,
+            transition: { type: 'spring', stiffness: 400, damping: 15 },
+        },
+        tap: {
+            scale: 0.98,
+            y: 0,
+        },
     }
 
     return (
-        <section id="home" className="min-h-screen flex items-center justify-center pt-28 md:pt-20">
-            <div className="max-w-container px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <section
+            id="home"
+            className="min-h-screen flex items-center justify-center pt-28 pb-16 md:pt-28 md:pb-20"
+        >
+            <div className="max-w-container px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
                 {/* Left Side: Profile Picture */}
                 <motion.div
-                    initial={{ opacity: 0, x: -50 }}
+                    initial={{ opacity: 0, x: -40 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: false }}
-                    transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                    className="relative group flex justify-center lg:justify-end order-2 lg:order-1"
+                    transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                    className="lg:col-span-5 relative group flex justify-center lg:justify-end order-2 lg:order-1 min-w-0"
                 >
-                    <div className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-[380px] lg:h-[380px] xl:w-[450px] xl:h-[450px] max-w-[90vw]">
-                        {/* Creative Frames */}
-                        <div className="absolute inset-0 bg-neon-blue rounded-3xl blur-2xl opacity-20 group-hover:opacity-40 transition-opacity" />
+                    <div className="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[340px] lg:h-[340px] xl:w-[400px] xl:h-[400px] max-w-[85vw]">
+                        {/* Ambient Glow & Framing */}
+                        <div className="absolute inset-0 bg-neon-blue rounded-3xl blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-500" />
                         <div className="absolute inset-0 border-2 border-neon-blue/30 rounded-3xl -rotate-6 group-hover:rotate-0 transition-transform duration-500" />
                         <div className="absolute inset-0 border-2 border-white/10 rounded-3xl rotate-3 group-hover:rotate-0 transition-transform duration-500 delay-75" />
 
                         {/* Image Container */}
-                        <div className="relative w-full h-full rounded-3xl overflow-hidden glass border border-white/20">
+                        <div className="relative w-full h-full rounded-3xl overflow-hidden glass border border-white/20 shadow-2xl">
                             <img
                                 src="/profile01.jpg"
-                                alt="Profile"
-                                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-105 hover:scale-100"
+                                alt="Ravindu Wathsula Profile"
+                                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
                             />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/60 via-transparent to-transparent pointer-events-none" />
                         </div>
 
-                        {/* Decorative Elements */}
-                        <div className="absolute -bottom-4 -right-4 w-20 h-20 sm:w-28 sm:h-28 glass border border-white/20 rounded-2xl flex items-center justify-center backdrop-blur-xl z-20">
+                        {/* Academic Credential Badge */}
+                        <div className="absolute -bottom-4 -right-4 px-4 py-3 sm:px-5 sm:py-3.5 bg-[#070b14]/90 border border-white/15 rounded-2xl flex items-center justify-center backdrop-blur-xl shadow-[0_12px_30px_rgba(0,0,0,0.6)] z-20 group-hover:border-neon-blue/40 transition-colors">
                             <div className="text-center">
-                                <p className="text-lg sm:text-2xl font-bold text-neon-blue tracking-tighter">🎓 KDU</p>
-                                <p className="text-[7px] sm:text-[9px] uppercase tracking-widest text-gray-400">Undergraduate</p>
+                                <p className="text-base sm:text-xl font-bold text-neon-blue tracking-tight leading-none">
+                                    🎓 KDU
+                                </p>
+                                <p className="mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-gray-300">
+                                    Undergraduate
+                                </p>
                             </div>
                         </div>
                     </div>
                 </motion.div>
 
-                {/* Right Side: Content */}
+                {/* Right Side: Hero Content */}
                 <motion.div
-                    initial={{ opacity: 0, x: 50 }}
+                    initial={{ opacity: 0, x: 40 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: false }}
-                    transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-center lg:text-left order-1 lg:order-2"
+                    transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                    className="lg:col-span-7 text-center lg:text-left order-1 lg:order-2 min-w-0"
                 >
+                    {/* Professional Status Pill */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: false }}
+                        transition={{ duration: 0.6, delay: 0.2 }}
+                        className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md mb-6 shadow-inner"
+                    >
+                        <span className="w-2 h-2 rounded-full bg-neon-blue shadow-[0_0_10px_#00f3ff] animate-pulse" />
+                        <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-gray-300">
+                            Software Engineer • Full-Stack &amp; 3D Web
+                        </span>
+                    </motion.div>
+
+                    {/* Headline */}
                     <div className="mb-6">
                         <motion.h1
-                            initial={{ opacity: 0, y: 30 }}
+                            initial={{ opacity: 0, y: 24 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: false }}
-                            transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                            className="text-[clamp(2.5rem,10vw,5rem)] xl:text-[6rem] 2xl:text-[7rem] font-black tracking-tighter leading-[0.9] py-2"
+                            transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                            className="text-[clamp(2.1rem,8.5vw,3.75rem)] lg:text-[clamp(2.85rem,4.4vw,4.75rem)] font-black tracking-tight leading-[0.98] text-white"
                         >
                             THE FUTURE <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-purple italic animate-gradient-flow animate-breathing bg-[length:200%_auto]">ENGINEERING </span>
+                            <span className="inline-block pr-3 sm:pr-4 pb-1 text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-purple italic animate-gradient-flow bg-[length:200%_auto] drop-shadow-[0_0_24px_rgba(0,243,255,0.28)]">
+                                ENGINEERING
+                            </span>
                         </motion.h1>
                     </div>
 
+                    {/* Subtitle */}
                     <motion.p
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: false }}
-                        transition={{ duration: 1, delay: 0.7 }}
-                        className="text-sm sm:text-base md:text-lg text-gray-400 max-w-xl mx-auto lg:mx-0 mb-8 md:mb-10 leading-relaxed font-medium"
+                        transition={{ duration: 0.8, delay: 0.5 }}
+                        className="text-sm sm:text-base md:text-lg text-gray-400 max-w-xl mx-auto lg:mx-0 mb-8 md:mb-10 leading-relaxed font-normal"
                     >
-                        Software Engineer designing powerful digital experiences <span className="text-white font-bold border-b-2 border-neon-blue/30 pb-0.5">high-end digital experiences</span>.
-                        Merging industrial precision with creative soul to build the future of the web.
+                        Software Engineer crafting{' '}
+                        <span className="text-white font-semibold border-b border-neon-blue/40 pb-0.5">
+                            high-end digital experiences
+                        </span>
+                        . Merging industrial precision with creative soul to build the future of the web.
                     </motion.p>
 
-                    <div className="flex flex-col sm:flex-row flex-wrap gap-4 items-center justify-center lg:justify-start">
+                    {/* Action Buttons */}
+                    <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3.5 sm:gap-4">
                         <motion.a
                             href="#projects"
                             variants={buttonVariants}
                             initial="rest"
                             whileHover="hover"
-                            className="group relative w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-neon-blue to-neon-purple text-black font-black rounded-full transition-all hover:shadow-[0_0_40px_rgba(0,243,255,0.4)] no-underline flex items-center justify-center gap-3 text-sm md:text-base tracking-tighter overflow-hidden"
+                            whileTap="tap"
+                            className="group relative w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-neon-blue via-cyan-300 to-neon-purple text-slate-950 font-bold text-sm md:text-base tracking-wide no-underline flex items-center justify-center gap-2.5 overflow-hidden shadow-[0_0_25px_rgba(0,243,255,0.3)] hover:shadow-[0_0_40px_rgba(0,243,255,0.5)] transition-shadow"
                         >
-                            <span className="relative z-10">VIEW PROJECTS</span>
-                            <ArrowRight size={20} className="relative z-10 group-hover:translate-x-1 transition-transform" />
-                            <motion.div
-                                className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500"
+                            <span className="relative z-10">View Projects</span>
+                            <ArrowRight
+                                size={18}
+                                className="relative z-10 group-hover:translate-x-1 transition-transform duration-200"
                             />
+                            <span className="absolute inset-0 bg-white/25 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out" />
                         </motion.a>
 
                         <motion.a
@@ -98,24 +135,30 @@ const Hero = () => {
                             variants={buttonVariants}
                             initial="rest"
                             whileHover="hover"
-                            className="group w-full sm:w-auto px-8 py-4 border border-white/20 hover:border-neon-blue text-white font-bold rounded-full transition-all no-underline flex items-center justify-center gap-3 glass text-sm md:text-base tracking-tighter hover:bg-white/5"
+                            whileTap="tap"
+                            className="group w-full sm:w-auto px-7 py-3.5 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 hover:border-neon-blue/60 backdrop-blur-md text-white font-semibold text-sm md:text-base tracking-wide no-underline flex items-center justify-center gap-2.5 transition-all shadow-[0_8px_24px_rgba(0,0,0,0.3)]"
                         >
-                            <Mail size={18} className="text-neon-blue group-hover:scale-120 transition-transform" />
-                            <span>GET IN TOUCH</span>
+                            <Mail
+                                size={17}
+                                className="text-neon-blue group-hover:scale-110 transition-transform duration-200"
+                            />
+                            <span>Get in Touch</span>
                         </motion.a>
 
                         <motion.a
-                            href="/cv.pdf"
-                            download
+                            href="/assets/cv.txt"
+                            download="Ravindu_Wathsula_CV.txt"
                             variants={buttonVariants}
                             initial="rest"
                             whileHover="hover"
-                            className="group flex flex-col items-center gap-1.5 text-[10px] font-mono text-gray-400 hover:text-neon-blue transition-colors no-underline uppercase tracking-widest sm:ml-4 mt-4 sm:mt-0"
+                            whileTap="tap"
+                            className="group w-full sm:w-auto px-6 py-3.5 rounded-full bg-white/[0.02] hover:bg-neon-purple/10 border border-white/10 hover:border-neon-purple/50 backdrop-blur-md text-gray-300 hover:text-white font-semibold text-sm md:text-base tracking-wide no-underline flex items-center justify-center gap-2 transition-all"
                         >
-                            <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:border-neon-blue group-hover:bg-neon-blue/10 transition-all shadow-inner">
-                                <Download size={18} />
-                            </div>
-                            <span className="font-bold">Resume</span>
+                            <Download
+                                size={17}
+                                className="text-neon-purple group-hover:translate-y-0.5 transition-transform duration-200"
+                            />
+                            <span>Resume</span>
                         </motion.a>
                     </div>
                 </motion.div>

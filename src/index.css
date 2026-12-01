@@ -95,18 +95,38 @@
   animation: glow-pulse 3s ease-in-out infinite;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-body {
-  background-color: transparent;
-  color: #ffffff;
-  font-family: 'Inter', sans-serif;
-  overflow-x: hidden;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: transparent;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  section {
+    min-height: 100vh;
+    padding: 80px 5%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px) {
+    section {
+      padding: 120px 5%;
+    }
+  }
 }
 
 .glass {
@@ -123,23 +143,6 @@ body {
 
 .neon-text {
   text-shadow: 0 0 10px var(--neon-blue), 0 0 20px rgba(0, 243, 255, 0.3);
-}
-
-section {
-  min-height: 100vh;
-  padding: 80px 5%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  position: relative;
-  overflow: hidden;
-}
-
-@media (min-width: 768px) {
-  section {
-    padding: 120px 5%;
-  }
 }
 
 .max-w-container {
