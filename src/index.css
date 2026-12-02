@@ -102,13 +102,16 @@
 
   html {
     scroll-behavior: smooth;
+    background-color: #020205;
+    overflow-x: clip;
   }
 
   body {
-    background-color: transparent;
+    background-color: #020205;
     color: #ffffff;
     font-family: 'Inter', sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
+    margin: 0;
   }
 
   section {
@@ -119,7 +122,8 @@
     align-items: center;
     width: 100%;
     position: relative;
-    overflow: hidden;
+    overflow-x: clip;
+    scroll-margin-top: 24px;
   }
 
   @media (min-width: 768px) {

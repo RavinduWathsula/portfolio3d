@@ -8,8 +8,8 @@ const LineReveal = ({ text, delay = 0 }) => {
             <motion.p
                 initial={{ y: "100%" }}
                 whileInView={{ y: 0 }}
-                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay }}
-                viewport={{ once: false }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay }}
+                viewport={{ once: true, amount: 0.15 }}
                 className="text-lg md:text-xl text-gray-400 leading-relaxed font-medium"
             >
                 {text}
@@ -72,7 +72,7 @@ const HolographicCard = ({ rotateX, rotateY }) => {
             <div className="absolute inset-0 bg-gradient-to-br from-neon-blue/20 via-neon-purple/20 to-neon-blue/20 blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
             <div className="absolute -inset-10 bg-neon-blue/5 blur-[120px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
 
-            <div className="relative bg-white/[0.03] backdrop-blur-3xl border border-white/10 rounded-[2.5rem] p-8 sm:p-10 overflow-hidden h-full shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+            <div className="relative bg-white/[0.03] backdrop-blur-lg border border-white/10 rounded-[2.5rem] p-8 sm:p-10 overflow-hidden h-full shadow-[0_0_50px_rgba(0,0,0,0.5)]">
                 {/* Modern Grid Overlay */}
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_2px_2px,rgba(255,255,255,0.05)_1px,transparent_0)] bg-[size:24px_24px] pointer-events-none" />
 
@@ -127,10 +127,6 @@ const HolographicCard = ({ rotateX, rotateY }) => {
 
 const About = () => {
     const containerRef = useRef(null)
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start end", "end start"]
-    })
 
     const mouseX = useMotionValue(0)
     const mouseY = useMotionValue(0)
@@ -149,22 +145,15 @@ const About = () => {
         mouseY.set(y)
     }
 
-    const gridRotateX = useTransform(smoothMouseY, [-500, 500], [45, 35])
-    const gridRotateY = useTransform(smoothMouseX, [-500, 500], [-5, 5])
-    const opacityFade = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0])
-
     return (
         <section
             id="about"
             ref={containerRef}
             onMouseMove={handleMouseMove}
-            className="min-h-screen py-20 md:py-32 lg:py-64 relative flex items-center justify-center overflow-hidden bg-transparent selection:bg-neon-blue/30"
+            className="min-h-screen py-20 md:py-32 lg:py-48 relative flex items-center justify-center overflow-x-clip bg-transparent selection:bg-neon-blue/30"
             style={{ perspective: "1500px" }}
         >
-            {/* Minimal Overlay for Contrast */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,243,255,0.03)_0%,transparent_70%)] pointer-events-none" />
-
-            <motion.div style={{ opacity: opacityFade }} className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full">
                 <div className="flex flex-col space-y-24 sm:space-y-32 lg:space-y-40">
 
                     {/* 2. Fluid 3D Heading */}
@@ -175,7 +164,8 @@ const About = () => {
                         <motion.div
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
-                            className="inline-flex items-center gap-3 px-6 py-2 rounded-full border border-white/5 bg-white/[0.03] backdrop-blur-3xl mb-12"
+                            viewport={{ once: true, amount: 0.15 }}
+                            className="inline-flex items-center gap-3 px-6 py-2 rounded-full border border-white/5 bg-white/[0.03] backdrop-blur-md mb-12"
                         >
                             <Zap className="text-neon-blue animate-pulse" size={14} />
                             <span className="text-[11px] font-black uppercase tracking-[0.6em] text-neon-blue">Advanced Digital Ethos</span>
@@ -193,7 +183,8 @@ const About = () => {
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.95 }}
                                 whileInView={{ opacity: 1, scale: 1 }}
-                                transition={{ duration: 1 }}
+                                viewport={{ once: true, amount: 0.15 }}
+                                transition={{ duration: 0.7 }}
                                 className="space-y-6"
                             >
                                 <h3 className="text-3xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
@@ -220,6 +211,7 @@ const About = () => {
                         <motion.div
                             initial={{ opacity: 0, y: 50 }}
                             whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.15 }}
                             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 px-4"
                         >
                             <StatItem
@@ -256,10 +248,7 @@ const About = () => {
                         </motion.div>
                     </div>
                 </div>
-            </motion.div>
-
-            <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#020205] to-transparent pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#020205] to-transparent pointer-events-none" />
+            </div>
         </section>
     )
 }

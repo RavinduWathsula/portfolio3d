@@ -15,7 +15,7 @@ const SkillPod = ({ name, icon: Icon, color, level, index }) => {
         <motion.div
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: false }}
+            viewport={{ once: true, amount: 0.15 }}
             onViewportEnter={() => {
                 animate(count, level, { duration: 1.5, delay: index * 0.05, ease: "easeOut" });
             }}
@@ -69,7 +69,7 @@ const SkillPod = ({ name, icon: Icon, color, level, index }) => {
                             <motion.div
                                 initial={{ width: 0 }}
                                 whileInView={{ width: `${level}%` }}
-                                viewport={{ once: false }}
+                                viewport={{ once: true, amount: 0.15 }}
                                 transition={{ duration: 1.5, delay: index * 0.05, ease: "easeOut" }}
                                 className="absolute top-0 left-0 h-full rounded-full overflow-hidden"
                                 style={{ backgroundColor: color, boxShadow: `0 0 10px ${color}80` }}
@@ -90,7 +90,7 @@ const CategorySection = ({ title, icon: Icon, skills, categoryIndex }) => (
         <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false }}
+            viewport={{ once: true, amount: 0.15 }}
             className="flex items-center gap-4"
         >
             <div className="p-3 rounded-2xl bg-neon-blue/10 border border-neon-blue/20 text-neon-blue">
@@ -156,13 +156,13 @@ const Skills = () => {
     ]
 
     return (
-        <section id="skills" className="py-24 lg:py-40 bg-transparent flex items-center justify-center overflow-hidden">
+        <section id="skills" className="py-24 lg:py-40 bg-transparent flex items-center justify-center overflow-x-clip">
             <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
                 <div className="mb-24 space-y-4">
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: false }}
+                        viewport={{ once: true, amount: 0.15 }}
                         className="flex items-center gap-4"
                     >
                         <div className="w-12 h-[1px] bg-neon-blue" />

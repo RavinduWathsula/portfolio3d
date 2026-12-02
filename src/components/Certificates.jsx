@@ -27,8 +27,8 @@ const CertificateCard = ({ cert, index, onClick }) => {
         <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }}
-            transition={{ duration: 0.8, delay: index * 0.1 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.6, delay: index * 0.08 }}
             className="perspective-1000"
         >
             <motion.div
@@ -47,9 +47,8 @@ const CertificateCard = ({ cert, index, onClick }) => {
                 {/* Advanced Holographic Glow */}
                 <div className="absolute -inset-1 bg-linear-to-r from-neon-blue/30 via-neon-purple/30 to-neon-blue/30 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-all duration-700" />
 
-                <div className="relative bg-[#050505]/80 backdrop-blur-3xl border border-white/10 rounded-[1.2rem] shadow-[inset_0_1px_10px_rgba(255,255,255,0.05),0_10px_30px_-10px_rgba(0,243,255,0.1)] p-4 lg:p-6 overflow-hidden group-hover:border-neon-blue/40 transition-all duration-500 h-full flex flex-col min-h-75">
-                    {/* Creative Background Texture and Gradients */}
-                    <div className="absolute inset-0 opacity-[0.15] mix-blend-overlay pointer-events-none" style={{ backgroundImage: "url('https://www.transparenttextures.com/patterns/stardust.png')" }}></div>
+                <div className="relative bg-[#050505]/80 backdrop-blur-md border border-white/10 rounded-[1.2rem] shadow-[inset_0_1px_10px_rgba(255,255,255,0.05),0_10px_30px_-10px_rgba(0,243,255,0.1)] p-4 lg:p-6 overflow-hidden group-hover:border-neon-blue/40 transition-all duration-500 h-full flex flex-col min-h-75">
+                    {/* Creative Background Gradients */}
                     <div className="absolute inset-0 bg-linear-to-br from-neon-blue/10 via-transparent to-neon-purple/10 opacity-60"></div>
 
                     {/* Cyber-Corners Decorative Elements */}
@@ -204,17 +203,13 @@ const Certificates = () => {
     ]
 
     return (
-        <section id="certificates" className="py-24 lg:py-48 bg-transparent relative flex items-center justify-center overflow-hidden">
-            {/* Immersive Background Effects */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,243,255,0.02)_0%,transparent_50%)]" />
-            <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-[0.03] pointer-events-none" />
-
+        <section id="certificates" className="py-24 lg:py-48 bg-transparent relative flex items-center justify-center overflow-x-clip">
             <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
                 <div className="mb-24 lg:mb-32 space-y-6">
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: false }}
+                        viewport={{ once: true, amount: 0.15 }}
                         className="flex items-center gap-6"
                     >
                         <div className="w-12 lg:w-16 h-0.5 bg-linear-to-r from-neon-blue to-transparent" />

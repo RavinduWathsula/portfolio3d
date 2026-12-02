@@ -25,8 +25,8 @@ const Hero = () => {
                 <motion.div
                     initial={{ opacity: 0, x: -40 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: false }}
-                    transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     className="lg:col-span-5 relative group flex justify-center lg:justify-end order-2 lg:order-1 min-w-0"
                 >
                     <div className="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[340px] lg:h-[340px] xl:w-[400px] xl:h-[400px] max-w-[85vw]">
@@ -63,16 +63,16 @@ const Hero = () => {
                 <motion.div
                     initial={{ opacity: 0, x: 40 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: false }}
-                    transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                     className="lg:col-span-7 text-center lg:text-left order-1 lg:order-2 min-w-0"
                 >
                     {/* Professional Status Pill */}
                     <motion.div
                         initial={{ opacity: 0, y: 16 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: false }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
+                        viewport={{ once: true, amount: 0.15 }}
+                        transition={{ duration: 0.6, delay: 0.15 }}
                         className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md mb-6 shadow-inner"
                     >
                         <span className="w-2 h-2 rounded-full bg-neon-blue shadow-[0_0_10px_#00f3ff] animate-pulse" />
@@ -86,8 +86,8 @@ const Hero = () => {
                         <motion.h1
                             initial={{ opacity: 0, y: 24 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: false }}
-                            transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                            viewport={{ once: true, amount: 0.15 }}
+                            transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
                             className="text-[clamp(2.1rem,8.5vw,3.75rem)] lg:text-[clamp(2.85rem,4.4vw,4.75rem)] font-black tracking-tight leading-[0.98] text-white"
                         >
                             THE FUTURE <br />
@@ -101,8 +101,8 @@ const Hero = () => {
                     <motion.p
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
-                        viewport={{ once: false }}
-                        transition={{ duration: 0.8, delay: 0.5 }}
+                        viewport={{ once: true, amount: 0.15 }}
+                        transition={{ duration: 0.7, delay: 0.35 }}
                         className="text-sm sm:text-base md:text-lg text-gray-400 max-w-xl mx-auto lg:mx-0 mb-8 md:mb-10 leading-relaxed font-normal"
                     >
                         Software Engineer crafting{' '}

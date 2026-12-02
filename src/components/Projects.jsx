@@ -118,12 +118,11 @@ const ProjectCard = ({ project, index }) => {
 
     return (
         <motion.div
-            layout
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
-            viewport={{ once: false }}
-            transition={{ duration: 0.6, delay: (index % 4) * 0.08 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.55, delay: (index % 4) * 0.06 }}
             className="perspective-1000"
         >
             <motion.div
@@ -140,7 +139,7 @@ const ProjectCard = ({ project, index }) => {
                     rotateY,
                     transformStyle: 'preserve-3d',
                 }}
-                className="group relative h-full flex flex-col bg-[#ffffff03] backdrop-blur-3xl border border-white/10 rounded-[2.25rem] overflow-hidden hover:border-neon-blue/50 transition-all duration-500 cursor-pointer shadow-2xl focus:outline-none focus:ring-2 focus:ring-neon-blue/60"
+                className="group relative h-full flex flex-col bg-[#ffffff03] backdrop-blur-md border border-white/10 rounded-[2.25rem] overflow-hidden hover:border-neon-blue/50 transition-all duration-500 cursor-pointer shadow-2xl focus:outline-none focus:ring-2 focus:ring-neon-blue/60"
             >
                 {/* Visual Preview Layer */}
                 <div className="relative h-64 overflow-hidden border-b border-white/5 shrink-0">
@@ -250,7 +249,7 @@ const Projects = () => {
     return (
         <section
             id="projects"
-            className="py-12 xs:py-16 sm:py-20 md:py-24 lg:py-40 bg-transparent flex items-center justify-center overflow-hidden w-full"
+            className="py-12 xs:py-16 sm:py-20 md:py-24 lg:py-40 bg-transparent flex items-center justify-center overflow-x-clip w-full"
         >
             <div className="max-w-7xl mx-auto px-2 xs:px-3 sm:px-4 md:px-6 relative z-10 w-full">
                 <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-10 xs:mb-16 sm:mb-20 md:mb-24 gap-6 xs:gap-8 sm:gap-10 md:gap-12 w-full">
@@ -258,7 +257,7 @@ const Projects = () => {
                         <motion.div
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: false }}
+                            viewport={{ once: true, amount: 0.15 }}
                             className="flex items-center gap-4"
                         >
                             <div className="w-12 h-px bg-neon-blue" />
@@ -277,7 +276,7 @@ const Projects = () => {
 
                 {/* Projects Grid (Main 4 + Expandable Others) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 w-full">
-                    <AnimatePresence mode="popLayout">
+                    <AnimatePresence>
                         {visibleProjects.map((project, index) => (
                             <ProjectCard
                                 key={project.title}
@@ -293,7 +292,7 @@ const Projects = () => {
                     <motion.div
                         initial={{ opacity: 0, y: 16 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: false }}
+                        viewport={{ once: true, amount: 0.15 }}
                         className="mt-10 sm:mt-14 flex justify-center"
                     >
                         <button
@@ -325,8 +324,8 @@ const Projects = () => {
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: false }}
-                    className="mt-16 sm:mt-20 md:mt-24 p-4 sm:p-8 md:p-12 bg-[#050505]/80 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] flex flex-col items-center justify-center relative overflow-hidden group shadow-[0_10px_30px_-10px_rgba(0,243,255,0.05)] hover:border-neon-blue/40 transition-all duration-500"
+                    viewport={{ once: true, amount: 0.12 }}
+                    className="mt-16 sm:mt-20 md:mt-24 p-4 sm:p-8 md:p-12 bg-[#050505]/80 backdrop-blur-md border border-white/10 rounded-[2.5rem] flex flex-col items-center justify-center relative overflow-hidden group shadow-[0_10px_30px_-10px_rgba(0,243,255,0.05)] hover:border-neon-blue/40 transition-all duration-500"
                 >
                     <div className="absolute inset-0 bg-gradient-to-br from-neon-blue/5 via-transparent to-neon-purple/5 opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
 
@@ -411,6 +410,7 @@ const Projects = () => {
                 <motion.div
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
+                    viewport={{ once: true, amount: 0.15 }}
                     className="mt-12 sm:mt-16 md:mt-20 flex justify-center"
                 >
                     <a

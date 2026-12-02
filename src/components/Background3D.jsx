@@ -1,32 +1,55 @@
-import { useRef, useMemo } from 'react'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Points, PointMaterial, Float, PerspectiveCamera } from '@react-three/drei'
+import { useRef, useMemo, useEffect } from 'react'
+import { Canvas, useFrame } from '@react-three/fiber'
+import { Points, PointMaterial, PerspectiveCamera } from '@react-three/drei'
 import { useScroll, useTransform } from 'framer-motion'
 import * as random from 'maath/random/dist/maath-random.esm'
-import * as THREE from 'three'
 
 function StarField(props) {
-    const ref = useRef()
-    // Reduce star count for better performance
-    const sphere = useMemo(() => random.inSphere(new Float32Array(4000), { radius: 1.5 }), [])
+    const whiteRef = useRef()
+    const cyanRef = useRef()
+
+    // Dense field of smaller, crisp stars (lengths must be multiples of 3 for stride=3)
+    const whiteStars = useMemo(
+        () => random.inSphere(new Float32Array(4500 * 3), { radius: 1.7 }),
+        []
+    )
+    const cyanStars = useMemo(
+        () => random.inSphere(new Float32Array(1500 * 3), { radius: 1.7 }),
+        []
+    )
 
     useFrame((state, delta) => {
-        if (ref.current) {
-            ref.current.rotation.x -= delta / 30 // slower
-            ref.current.rotation.y -= delta / 40 // slower
+        const clampedDelta = Math.min(delta, 0.05)
+        if (whiteRef.current) {
+            whiteRef.current.rotation.x -= clampedDelta / 32
+            whiteRef.current.rotation.y -= clampedDelta / 42
+        }
+        if (cyanRef.current) {
+            cyanRef.current.rotation.x -= clampedDelta / 26
+            cyanRef.current.rotation.y -= clampedDelta / 36
         }
     })
 
     return (
         <group rotation={[0, 0, Math.PI / 4]}>
-            <Points ref={ref} positions={sphere} stride={3} frustumCulled {...props}>
+            <Points ref={whiteRef} positions={whiteStars} stride={3} frustumCulled {...props}>
+                <PointMaterial
+                    transparent
+                    color="#ffffff"
+                    size={0.0055}
+                    sizeAttenuation={true}
+                    depthWrite={false}
+                    opacity={0.72}
+                />
+            </Points>
+            <Points ref={cyanRef} positions={cyanStars} stride={3} frustumCulled {...props}>
                 <PointMaterial
                     transparent
                     color="#00f3ff"
-                    size={0.003}
+                    size={0.0048}
                     sizeAttenuation={true}
                     depthWrite={false}
-                    opacity={0.6}
+                    opacity={0.45}
                 />
             </Points>
         </group>
@@ -39,7 +62,14 @@ function ReactiveGrid() {
 
     // Smooth scroll reaction
     const rotationX = useTransform(scrollYProgress, [0, 1], [Math.PI / 4, Math.PI / 6])
-    const positionY = useTransform(scrollYProgress, [0, 1], [-1, -1.5])
+    const positionY = useTransform(scrollYProgress, [0, 1], [-1.1, -1.5])
+
+    useEffect(() => {
+        if (gridRef.current && gridRef.current.material) {
+            gridRef.current.material.transparent = true
+            gridRef.current.material.opacity = 0.12
+        }
+    }, [])
 
     useFrame((state) => {
         if (gridRef.current) {
@@ -54,24 +84,21 @@ function ReactiveGrid() {
         <gridHelper
             ref={gridRef}
             args={[20, 40, 0x00f3ff, 0x00f3ff]}
-            position={[0, -1, -2]}
+            position={[0, -1.1, -2.2]}
             rotation={[Math.PI / 4, 0, 0]}
-        >
-            <meshBasicMaterial
-                transparent
-                opacity={0.15}
-                color="#00f3ff"
-                wireframe
-            />
-        </gridHelper>
+        />
     )
 }
 
 const Background3D = () => {
     return (
-        <div className="fixed inset-0 -z-10 bg-[#020205] will-change-transform">
-            <Canvas dpr={[1, 2]}>
-                <PerspectiveCamera makeDefault position={[0, 0, 1.5]} fov={75} />
+        <div className="fixed inset-0 -z-10 bg-[#020205] pointer-events-none">
+            <Canvas
+                dpr={[1, 1.5]}
+                gl={{ antialias: false, powerPreference: 'high-performance', alpha: false }}
+                style={{ pointerEvents: 'none' }}
+            >
+                <PerspectiveCamera makeDefault position={[0, 0, 2.3]} fov={68} />
                 <color attach="background" args={['#020205']} />
 
                 <ambientLight intensity={0.5} />
@@ -81,12 +108,11 @@ const Background3D = () => {
                 <ReactiveGrid />
 
                 {/* Visual Depth Gradients */}
-                <fog attach="fog" args={['#020205', 0, 5]} />
+                <fog attach="fog" args={['#020205', 1.5, 6.5]} />
             </Canvas>
 
-            {/* Global Overlay Gradients for Cinematic Feel */}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#020205] via-transparent to-[#020205] pointer-events-none opacity-60" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(0,243,255,0.05),transparent_70%)] pointer-events-none" />
+            {/* Subtle Global Ambient Glow */}
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(0,243,255,0.045),transparent_70%)] pointer-events-none" />
         </div>
     )
 }

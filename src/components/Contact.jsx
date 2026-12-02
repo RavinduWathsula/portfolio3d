@@ -82,7 +82,7 @@ const InfoCard = ({ icon: IconComponent, title, value, href, index }) => {
         <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.6, delay: index * 0.1 }}
         >
             <Tag
@@ -155,7 +155,7 @@ const Contact = () => {
     ];
 
     return (
-        <section id="contact" className="py-24 lg:py-40 bg-transparent flex items-center justify-center overflow-hidden">
+        <section id="contact" className="py-24 lg:py-40 bg-transparent flex items-center justify-center overflow-x-clip">
             <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
 
                 {/* ── Section Header ── */}
@@ -163,13 +163,13 @@ const Contact = () => {
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: false }}
+                        viewport={{ once: true, amount: 0.15 }}
                         className="space-y-6"
                     >
                         <motion.div
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: false }}
+                            viewport={{ once: true, amount: 0.15 }}
                             className="flex items-center gap-4"
                         >
                             <div className="w-12 h-px bg-neon-blue" />
@@ -191,8 +191,8 @@ const Contact = () => {
                     <motion.div
                         initial={{ opacity: 0, x: -30 }}
                         whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: false }}
-                        transition={{ duration: 0.8 }}
+                        viewport={{ once: true, amount: 0.15 }}
+                        transition={{ duration: 0.7 }}
                         className="lg:col-span-2 space-y-4"
                     >
                         <h3 className="text-sm font-black text-white uppercase tracking-[0.3em] mb-6">Connect</h3>
@@ -204,8 +204,8 @@ const Contact = () => {
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: false }}
-                            transition={{ delay: 0.4 }}
+                            viewport={{ once: true, amount: 0.15 }}
+                            transition={{ delay: 0.3 }}
                             className="pt-6 mt-6 border-t border-white/10"
                         >
                             <div className="flex items-center gap-3">
@@ -229,11 +229,11 @@ const Contact = () => {
                     <motion.div
                         initial={{ opacity: 0, x: 30 }}
                         whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: false }}
-                        transition={{ duration: 0.8 }}
+                        viewport={{ once: true, amount: 0.15 }}
+                        transition={{ duration: 0.7 }}
                         className="lg:col-span-3"
                     >
-                        <div className="group relative p-8 lg:p-10 rounded-[2.5rem] border border-white/10 bg-[#ffffff02] backdrop-blur-3xl shadow-2xl transition-all duration-500">
+                        <div className="group relative p-8 lg:p-10 rounded-[2.5rem] border border-white/10 bg-[#ffffff02] backdrop-blur-md shadow-2xl transition-all duration-500">
                             <motion.div 
                                 className="absolute -inset-px rounded-[2.5rem] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                                 style={{

@@ -39,10 +39,10 @@ const EducationCard = ({ item, index }) => {
                     onMouseEnter={() => setIsHovered(true)}
                     onMouseLeave={handleMouseLeave}
                     whileTap={{ scale: 0.98, rotateX: 0, rotateY: 0 }}
-                    initial={{ opacity: 0, x: isEven ? -100 : 100 }}
+                    initial={{ opacity: 0, x: isEven ? -60 : 60 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: false, margin: "-100px" }}
-                    transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                     style={{
                         rotateX,
                         rotateY,
@@ -57,7 +57,7 @@ const EducationCard = ({ item, index }) => {
                         className="absolute -inset-4 bg-gradient-to-r from-neon-blue/30 to-neon-purple/30 blur-2xl rounded-[3rem] transition-opacity duration-1000"
                     />
 
-                    <div className="relative bg-[#ffffff03] backdrop-blur-3xl border border-white/10 rounded-[2.5rem] p-8 sm:p-12 shadow-2xl group-hover:border-neon-blue/40 transition-all duration-500 overflow-visible">
+                    <div className="relative bg-[#ffffff03] backdrop-blur-md border border-white/10 rounded-[2.5rem] p-8 sm:p-12 shadow-2xl group-hover:border-neon-blue/40 transition-all duration-500 overflow-visible">
                         {/* Internal Digital Particles */}
                         <div className="absolute inset-0 bg-[radial-gradient(circle_at_2px_2px,rgba(0,243,255,0.05)_1px,transparent_0)] bg-[size:16px_16px] pointer-events-none" />
 
@@ -166,15 +166,13 @@ const Education = () => {
 
     return (
         <section id="education" ref={containerRef} className="py-20 md:py-40 bg-transparent relative flex items-center justify-center">
-            {/* Minimal Overlay for Depth Synergy */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(188,19,254,0.03)_0%,transparent_80%)] pointer-events-none" />
-
             <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full">
                 <div className="flex flex-col items-center mb-32">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
                         whileInView={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 1 }}
+                        viewport={{ once: true, amount: 0.15 }}
+                        transition={{ duration: 0.7 }}
                         className="text-center space-y-6"
                     >
                         <span className="text-xs font-black uppercase tracking-[1.2em] text-neon-blue animate-pulse">Lifetime Education</span>
@@ -204,6 +202,7 @@ const Education = () => {
                 <motion.div
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
+                    viewport={{ once: true, amount: 0.15 }}
                     className="flex justify-center mt-32"
                 >
                     <div className="relative group cursor-pointer">
