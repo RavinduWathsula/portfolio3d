@@ -102,12 +102,12 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: #020205;
+    background-color: #03040c;
     overflow-x: clip;
   }
 
   body {
-    background-color: #020205;
+    background-color: #03040c;
     color: #ffffff;
     font-family: 'Inter', sans-serif;
     overflow-x: clip;
@@ -167,4 +167,43 @@
 
 .animate-shimmer {
   animation: shimmer 2.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes aurora-float-1 {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.12);
+  }
+}
+
+@keyframes aurora-float-2 {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-9%, 7%, 0) scale(0.95);
+  }
+}
+
+@keyframes aurora-float-3 {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, -8%, 0) scale(1.1);
+  }
+}
+
+.animate-aurora-1 {
+  animation: aurora-float-1 18s ease-in-out infinite;
+}
+
+.animate-aurora-2 {
+  animation: aurora-float-2 22s ease-in-out infinite;
+}
+
+.animate-aurora-3 {
+  animation: aurora-float-3 26s ease-in-out infinite;
 }

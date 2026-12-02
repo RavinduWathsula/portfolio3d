@@ -1,6 +1,6 @@
-import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion'
-import { GraduationCap, Award, Sparkles, Target, Zap, Waves, Cpu, Code2, Binary, Database } from 'lucide-react'
-import { useRef, useEffect } from 'react'
+import { motion, useTransform, useSpring, useMotionValue } from 'framer-motion'
+import { GraduationCap, Award, Sparkles, Target, Zap, Waves, Cpu, Binary } from 'lucide-react'
+import { useRef } from 'react'
 
 const LineReveal = ({ text, delay = 0 }) => {
     return (
@@ -10,37 +10,11 @@ const LineReveal = ({ text, delay = 0 }) => {
                 whileInView={{ y: 0 }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay }}
                 viewport={{ once: true, amount: 0.15 }}
-                className="text-lg md:text-xl text-gray-400 leading-relaxed font-medium"
+                className="text-base md:text-lg text-gray-400 leading-relaxed font-normal"
             >
                 {text}
             </motion.p>
         </div>
-    )
-}
-
-const DepthParticle = ({ delay = 0, z = 0 }) => {
-    const { scrollYProgress } = useScroll()
-    const yParallax = useTransform(scrollYProgress, [0, 1], [0, -500 * (z + 1)])
-
-    return (
-        <motion.div
-            animate={{
-                opacity: [0.1, 0.4, 0.1],
-                scale: [1, 1.5, 1],
-            }}
-            transition={{
-                duration: 3 + Math.random() * 4,
-                repeat: Infinity,
-                delay: delay
-            }}
-            className="absolute w-1 h-1 bg-white rounded-full pointer-events-none"
-            style={{
-                y: yParallax,
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                filter: `blur(${z * 2}px)`
-            }}
-        />
     )
 }
 
@@ -56,8 +30,8 @@ const StatItem = ({ icon: Icon, value, label, color, glowColor }) => (
             </div>
         </div>
         <div className="flex flex-col">
-            <span className={`text-2xl sm:text-4xl font-black text-white leading-none tracking-tighter group-hover:text-${color} transition-colors duration-500`}>{value}</span>
-            <span className="text-[10px] sm:text-[12px] font-black uppercase tracking-[0.2em] text-gray-500 mt-1 sm:mt-2">{label}</span>
+            <span className={`text-2xl sm:text-3xl font-black text-white leading-none tracking-tight group-hover:text-${color} transition-colors duration-500`}>{value}</span>
+            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-gray-500 mt-1.5">{label}</span>
         </div>
     </div>
 )
@@ -72,7 +46,7 @@ const HolographicCard = ({ rotateX, rotateY }) => {
             <div className="absolute inset-0 bg-gradient-to-br from-neon-blue/20 via-neon-purple/20 to-neon-blue/20 blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
             <div className="absolute -inset-10 bg-neon-blue/5 blur-[120px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
 
-            <div className="relative bg-white/[0.03] backdrop-blur-lg border border-white/10 rounded-[2.5rem] p-8 sm:p-10 overflow-hidden h-full shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+            <div className="relative bg-white/[0.03] backdrop-blur-lg border border-white/10 rounded-[2rem] p-7 sm:p-8 overflow-hidden h-full shadow-[0_0_50px_rgba(0,0,0,0.5)]">
                 {/* Modern Grid Overlay */}
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_2px_2px,rgba(255,255,255,0.05)_1px,transparent_0)] bg-[size:24px_24px] pointer-events-none" />
 
@@ -82,40 +56,40 @@ const HolographicCard = ({ rotateX, rotateY }) => {
                     style={{ skewX: -20 }}
                 />
 
-                <div className="relative z-10 space-y-8" style={{ transform: "translateZ(50px)" }}>
+                <div className="relative z-10 space-y-6" style={{ transform: "translateZ(50px)" }}>
                     <div className="flex justify-between items-start">
                         <motion.div
                             whileHover={{ rotate: [0, -10, 10, 0] }}
-                            className="p-4 rounded-2xl bg-black border border-white/10 shadow-[0_0_30px_rgba(168,85,247,0.15)] group-hover:shadow-neon-purple/20 transition-all duration-700"
+                            className="p-3.5 rounded-2xl bg-black border border-white/10 shadow-[0_0_30px_rgba(168,85,247,0.15)] group-hover:shadow-neon-purple/20 transition-all duration-700"
                         >
-                            <GraduationCap className="text-neon-purple" size={32} />
+                            <GraduationCap className="text-neon-purple" size={28} />
                         </motion.div>
-                        <Cpu className="text-white/5 group-hover:text-white/20 transition-colors duration-700 animate-spin-slow" size={80} strokeWidth={0.5} />
+                        <Cpu className="text-white/5 group-hover:text-white/20 transition-colors duration-700 animate-spin-slow" size={64} strokeWidth={0.5} />
                     </div>
 
-                    <div className="space-y-4">
-                        <span className="text-[11px] font-black uppercase tracking-[0.4em] text-neon-purple flex items-center gap-2">
+                    <div className="space-y-3">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-neon-purple flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-neon-purple animate-ping" />
                             Academic Profile
                         </span>
-                        <h4 className="text-3xl sm:text-4xl font-black text-white leading-tight tracking-tighter">
+                        <h4 className="text-2xl sm:text-3xl font-black text-white leading-tight tracking-tight">
                             Computer Science <br />
                             <span className="text-neon-blue inline-block mt-1">Undergraduate</span>
                         </h4>
                         <div className="space-y-1">
-                            <p className="text-[10px] text-gray-400 font-black uppercase tracking-wider leading-relaxed">
+                            <p className="text-[11px] text-gray-400 font-bold uppercase tracking-wider leading-relaxed">
                                 General Sir John Kotelawala
                             </p>
-                            <p className="text-[10px] text-white/60 font-black uppercase tracking-wider leading-relaxed">
+                            <p className="text-[11px] text-white/60 font-bold uppercase tracking-wider leading-relaxed">
                                 Defence University (KDU)
                             </p>
                         </div>
                     </div>
 
-                    <div className="pt-6 flex items-center justify-between border-t border-white/5">
+                    <div className="pt-5 flex items-center justify-between border-t border-white/5">
                         <div className="flex items-center gap-3">
                             <div className="w-2 h-2 rounded-full bg-status-green shadow-[0_0_10px_#10b981] animate-pulse" />
-                            <span className="text-[10px] font-black text-white uppercase tracking-[0.3em]">System Ready</span>
+                            <span className="text-[10px] font-bold text-white uppercase tracking-[0.22em]">System Ready</span>
                         </div>
                         <Binary className="text-white/10" size={16} />
                     </div>
@@ -150,11 +124,11 @@ const About = () => {
             id="about"
             ref={containerRef}
             onMouseMove={handleMouseMove}
-            className="min-h-screen py-20 md:py-32 lg:py-48 relative flex items-center justify-center overflow-x-clip bg-transparent selection:bg-neon-blue/30"
+            className="min-h-screen py-20 md:py-28 relative flex items-center justify-center overflow-x-clip bg-transparent selection:bg-neon-blue/30"
             style={{ perspective: "1500px" }}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full">
-                <div className="flex flex-col space-y-24 sm:space-y-32 lg:space-y-40">
+                <div className="flex flex-col space-y-16 sm:space-y-20 lg:space-y-24">
 
                     {/* 2. Fluid 3D Heading */}
                     <motion.div
@@ -165,39 +139,39 @@ const About = () => {
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true, amount: 0.15 }}
-                            className="inline-flex items-center gap-3 px-6 py-2 rounded-full border border-white/5 bg-white/[0.03] backdrop-blur-md mb-12"
+                            className="inline-flex items-center gap-3 px-5 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md mb-8"
                         >
                             <Zap className="text-neon-blue animate-pulse" size={14} />
-                            <span className="text-[11px] font-black uppercase tracking-[0.6em] text-neon-blue">Advanced Digital Ethos</span>
+                            <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-neon-blue">Advanced Digital Ethos</span>
                         </motion.div>
 
-                        <h2 className="text-[clamp(3rem,10vw,9rem)] font-black text-white leading-[0.8] tracking-tight drop-shadow-[0_20px_80px_rgba(0,0,0,0.8)] pb-4 pr-6 overflow-visible">
+                        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.02] tracking-tight drop-shadow-[0_20px_80px_rgba(0,0,0,0.8)] pb-2 overflow-visible">
                             ABOUT <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-purple italic animate-gradient-flow animate-breathing bg-[length:200%_auto] inline-block py-2 pr-4">VISION&nbsp;</span>
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-purple italic animate-gradient-flow bg-[length:200%_auto] inline-block py-1 pr-3">VISION&nbsp;</span>
                         </h2>
                     </motion.div>
 
                     {/* 3. Bio & Holographic Card Grid */}
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-16 lg:gap-24 items-center">
-                        <div className="lg:col-span-12 xl:col-span-7 space-y-12 sm:space-y-16">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center">
+                        <div className="lg:col-span-12 xl:col-span-7 space-y-8 sm:space-y-10">
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.95 }}
                                 whileInView={{ opacity: 1, scale: 1 }}
                                 viewport={{ once: true, amount: 0.15 }}
                                 transition={{ duration: 0.7 }}
-                                className="space-y-6"
+                                className="space-y-4"
                             >
-                                <h3 className="text-3xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
-                                    Architecting the next <br /> generation of <span className="text-neon-blue font-italic">ELITE SOFTWARE</span> solutions.
+                                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-snug tracking-tight">
+                                    Architecting the next <br /> generation of <span className="text-neon-blue">ELITE SOFTWARE</span> solutions.
                                 </h3>
-                                <div className="h-1.5 w-24 sm:w-32 bg-gradient-to-r from-neon-blue via-neon-purple to-transparent rounded-full" />
+                                <div className="h-1 w-24 sm:w-28 bg-gradient-to-r from-neon-blue via-neon-purple to-transparent rounded-full" />
                             </motion.div>
 
-                            <div className="space-y-8 max-w-2xl">
-                                <LineReveal delay={0.2} text="I’m a passionate undergraduate software developer from KDU specializing in architectural precision and modern engineering." />
-                                <LineReveal delay={0.4} text="I focus on building robust  high performance systems that bridge complex logic with intuitive digital experiences." />
-                                <LineReveal delay={0.6} text="From designing secure backend structures to crafting cinematic frontend interactions  I deliver elite software products." />
-                                <LineReveal delay={0.8} text="I am constantly learning and evolving my craft to solve real world problems with scalable and innovative solutions." />
+                            <div className="space-y-5 max-w-2xl">
+                                <LineReveal delay={0.15} text="I’m a passionate undergraduate software developer from KDU specializing in architectural precision and modern engineering." />
+                                <LineReveal delay={0.25} text="I focus on building robust, high-performance systems that bridge complex logic with intuitive digital experiences." />
+                                <LineReveal delay={0.35} text="From designing secure backend structures to crafting cinematic frontend interactions, I deliver elite software products." />
+                                <LineReveal delay={0.45} text="I am constantly learning and evolving my craft to solve real-world problems with scalable and innovative solutions." />
                             </div>
                         </div>
 
@@ -207,12 +181,12 @@ const About = () => {
                     </div>
 
                     {/* 4. Vibrant Stats Row - V11 COLORS */}
-                    <div className="pt-32 border-t border-white/5">
+                    <div className="pt-14 md:pt-16 border-t border-white/10">
                         <motion.div
-                            initial={{ opacity: 0, y: 50 }}
+                            initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 0.15 }}
-                            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 px-4"
+                            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 px-2"
                         >
                             <StatItem
                                 icon={Award}
@@ -236,13 +210,13 @@ const About = () => {
                                 glowColor="amber-400"
                             />
 
-                            <div className="flex items-center gap-6 group cursor-pointer lg:justify-end">
-                                <div className="text-right">
-                                    <div className="text-[10px] sm:text-[11px] font-black text-white uppercase tracking-[0.4em] mb-1">Elite Grade</div>
-                                    <div className="text-[9px] sm:text-[10px] font-bold text-gray-500 uppercase tracking-widest">Global Synergy Active</div>
+                            <div className="flex items-center gap-4 group cursor-pointer lg:justify-end">
+                                <div className="text-left lg:text-right">
+                                    <div className="text-[11px] font-bold text-white uppercase tracking-[0.2em] mb-1">Elite Grade</div>
+                                    <div className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Global Synergy Active</div>
                                 </div>
-                                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-white/10 flex items-center justify-center group-hover:border-neon-blue group-hover:bg-neon-blue/5 transition-all duration-500 flex-shrink-0">
-                                    <Waves className="text-gray-500 group-hover:text-neon-blue group-hover:rotate-180 transition-all duration-700 font-black" size={20} />
+                                <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:border-neon-blue group-hover:bg-neon-blue/5 transition-all duration-500 flex-shrink-0">
+                                    <Waves className="text-gray-500 group-hover:text-neon-blue group-hover:rotate-180 transition-all duration-700" size={20} />
                                 </div>
                             </div>
                         </motion.div>

@@ -29,7 +29,7 @@ const Hero = () => {
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     className="lg:col-span-5 relative group flex justify-center lg:justify-end order-2 lg:order-1 min-w-0"
                 >
-                    <div className="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[340px] lg:h-[340px] xl:w-[400px] xl:h-[400px] max-w-[85vw]">
+                    <div className="relative w-52 h-52 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 xl:w-[340px] xl:h-[340px] max-w-[85vw]">
                         {/* Ambient Glow & Framing */}
                         <div className="absolute inset-0 bg-neon-blue rounded-3xl blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-500" />
                         <div className="absolute inset-0 border-2 border-neon-blue/30 rounded-3xl -rotate-6 group-hover:rotate-0 transition-transform duration-500" />
@@ -82,13 +82,13 @@ const Hero = () => {
                     </motion.div>
 
                     {/* Headline */}
-                    <div className="mb-6">
+                    <div className="mb-5">
                         <motion.h1
                             initial={{ opacity: 0, y: 24 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 0.15 }}
                             transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                            className="text-[clamp(2.1rem,8.5vw,3.75rem)] lg:text-[clamp(2.85rem,4.4vw,4.75rem)] font-black tracking-tight leading-[0.98] text-white"
+                            className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4rem] font-black tracking-tight leading-[1.02] text-white"
                         >
                             THE FUTURE <br />
                             <span className="inline-block pr-3 sm:pr-4 pb-1 text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-purple italic animate-gradient-flow bg-[length:200%_auto] drop-shadow-[0_0_24px_rgba(0,243,255,0.28)]">

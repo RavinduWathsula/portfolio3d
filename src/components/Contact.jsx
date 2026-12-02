@@ -155,16 +155,16 @@ const Contact = () => {
     ];
 
     return (
-        <section id="contact" className="py-24 lg:py-40 bg-transparent flex items-center justify-center overflow-x-clip">
+        <section id="contact" className="py-20 md:py-28 bg-transparent flex items-center justify-center overflow-x-clip">
             <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
 
                 {/* ── Section Header ── */}
-                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-24 gap-12">
+                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-12 md:mb-16 gap-8">
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true, amount: 0.15 }}
-                        className="space-y-6"
+                        className="space-y-4"
                     >
                         <motion.div
                             initial={{ opacity: 0, x: -20 }}
@@ -172,20 +172,20 @@ const Contact = () => {
                             viewport={{ once: true, amount: 0.15 }}
                             className="flex items-center gap-4"
                         >
-                            <div className="w-12 h-px bg-neon-blue" />
-                            <span className="text-xs font-black uppercase tracking-[1em] text-neon-blue">Get in Touch</span>
+                            <div className="w-10 h-px bg-neon-blue" />
+                            <span className="text-xs font-bold uppercase tracking-[0.28em] text-neon-blue">Get in Touch</span>
                         </motion.div>
                         
-                        <h2 className="text-6xl lg:text-8xl font-black text-white tracking-tighter leading-none overflow-hidden py-2">
+                        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.02] overflow-hidden py-2">
                             INITIATE <br />
-                            <span className="text-transparent bg-clip-text bg-linear-to-r from-neon-purple via-neon-blue to-neon-purple italic pr-4">COLLABORATION&nbsp;</span>
+                            <span className="text-transparent bg-clip-text bg-linear-to-r from-neon-purple via-neon-blue to-neon-purple italic pr-3">COLLABORATION&nbsp;</span>
                         </h2>
 
                     </motion.div>
                 </div>
 
                 {/* ── Contact Form & Info ── */}
-                <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 mt-16">
+                <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 mt-8">
 
                     {/* ─── Left: Contact Info Cards ─── */}
                     <motion.div

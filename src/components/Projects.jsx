@@ -249,10 +249,10 @@ const Projects = () => {
     return (
         <section
             id="projects"
-            className="py-12 xs:py-16 sm:py-20 md:py-24 lg:py-40 bg-transparent flex items-center justify-center overflow-x-clip w-full"
+            className="py-20 md:py-28 bg-transparent flex items-center justify-center overflow-x-clip w-full"
         >
-            <div className="max-w-7xl mx-auto px-2 xs:px-3 sm:px-4 md:px-6 relative z-10 w-full">
-                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-10 xs:mb-16 sm:mb-20 md:mb-24 gap-6 xs:gap-8 sm:gap-10 md:gap-12 w-full">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full">
+                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-14 md:mb-16 gap-6 w-full">
                     <div className="space-y-4">
                         <motion.div
                             initial={{ opacity: 0, x: -20 }}
@@ -260,14 +260,14 @@ const Projects = () => {
                             viewport={{ once: true, amount: 0.15 }}
                             className="flex items-center gap-4"
                         >
-                            <div className="w-12 h-px bg-neon-blue" />
-                            <span className="text-xs font-black uppercase tracking-[1em] text-neon-blue">
+                            <div className="w-10 h-px bg-neon-blue" />
+                            <span className="text-xs font-bold uppercase tracking-[0.28em] text-neon-blue">
                                 Selected Works
                             </span>
                         </motion.div>
-                        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-black text-white tracking-tighter leading-none overflow-visible py-2">
+                        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.02] overflow-visible py-2">
                             FEATURED <br />{' '}
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-purple via-neon-blue to-neon-purple italic pr-2 sm:pr-4">
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-purple via-neon-blue to-neon-purple italic pr-2 sm:pr-3">
                                 ENGINEERING&nbsp;
                             </span>
                         </h2>
@@ -325,16 +325,16 @@ const Projects = () => {
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.12 }}
-                    className="mt-16 sm:mt-20 md:mt-24 p-4 sm:p-8 md:p-12 bg-[#050505]/80 backdrop-blur-md border border-white/10 rounded-[2.5rem] flex flex-col items-center justify-center relative overflow-hidden group shadow-[0_10px_30px_-10px_rgba(0,243,255,0.05)] hover:border-neon-blue/40 transition-all duration-500"
+                    className="mt-14 sm:mt-16 md:mt-20 p-5 sm:p-8 bg-[#050505]/80 backdrop-blur-md border border-white/10 rounded-[2rem] flex flex-col items-center justify-center relative overflow-hidden group shadow-[0_10px_30px_-10px_rgba(0,243,255,0.05)] hover:border-neon-blue/40 transition-all duration-500"
                 >
                     <div className="absolute inset-0 bg-gradient-to-br from-neon-blue/5 via-transparent to-neon-purple/5 opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
 
-                    <div className="flex items-center gap-4 mb-10 w-full justify-center relative z-10">
+                    <div className="flex items-center gap-3.5 mb-8 w-full justify-center relative z-10">
                         <Github
                             className="text-white group-hover:text-neon-blue transition-colors duration-500"
-                            size={36}
+                            size={30}
                         />
-                        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tighter uppercase">
+                        <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight uppercase">
                             Open Source{' '}
                             <span className="text-neon-blue italic pr-2">
                                 Progress

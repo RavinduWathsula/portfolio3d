@@ -86,17 +86,17 @@ const SkillPod = ({ name, icon: Icon, color, level, index }) => {
 }
 
 const CategorySection = ({ title, icon: Icon, skills, categoryIndex }) => (
-    <div className="space-y-8">
+    <div className="space-y-6">
         <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            className="flex items-center gap-4"
+            className="flex items-center gap-3.5"
         >
-            <div className="p-3 rounded-2xl bg-neon-blue/10 border border-neon-blue/20 text-neon-blue">
-                <Icon size={24} />
+            <div className="p-2.5 rounded-xl bg-neon-blue/10 border border-neon-blue/20 text-neon-blue">
+                <Icon size={20} />
             </div>
-            <h3 className="text-xl font-black uppercase tracking-[0.3em] text-white">
+            <h3 className="text-base sm:text-lg font-bold uppercase tracking-[0.2em] text-white">
                 {title}
             </h3>
         </motion.div>
@@ -156,24 +156,24 @@ const Skills = () => {
     ]
 
     return (
-        <section id="skills" className="py-24 lg:py-40 bg-transparent flex items-center justify-center overflow-x-clip">
+        <section id="skills" className="py-20 md:py-28 bg-transparent flex items-center justify-center overflow-x-clip">
             <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
-                <div className="mb-24 space-y-4">
+                <div className="mb-14 md:mb-16 space-y-4">
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true, amount: 0.15 }}
                         className="flex items-center gap-4"
                     >
-                        <div className="w-12 h-[1px] bg-neon-blue" />
-                        <span className="text-xs font-black uppercase tracking-[1em] text-neon-blue">Tech Stack</span>
+                        <div className="w-10 h-[1px] bg-neon-blue" />
+                        <span className="text-xs font-bold uppercase tracking-[0.28em] text-neon-blue">Tech Stack</span>
                     </motion.div>
-                    <h2 className="text-6xl lg:text-8xl font-black text-white tracking-tighter leading-none uppercase overflow-visible py-4">
-                        TECHNICAL <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-purple via-neon-blue to-neon-purple italic pr-4">CAPABILITIES&nbsp;</span>
+                    <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.02] uppercase overflow-visible py-2">
+                        TECHNICAL <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-purple via-neon-blue to-neon-purple italic pr-3">CAPABILITIES&nbsp;</span>
                     </h2>
                 </div>
 
-                <div className="flex flex-col gap-20 lg:gap-32 w-full">
+                <div className="flex flex-col gap-12 lg:gap-16 w-full">
                     {categories.map((cat, idx) => (
                         <CategorySection key={cat.title} {...cat} categoryIndex={idx} />
                     ))}

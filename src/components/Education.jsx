@@ -57,13 +57,13 @@ const EducationCard = ({ item, index }) => {
                         className="absolute -inset-4 bg-gradient-to-r from-neon-blue/30 to-neon-purple/30 blur-2xl rounded-[3rem] transition-opacity duration-1000"
                     />
 
-                    <div className="relative bg-[#ffffff03] backdrop-blur-md border border-white/10 rounded-[2.5rem] p-8 sm:p-12 shadow-2xl group-hover:border-neon-blue/40 transition-all duration-500 overflow-visible">
+                    <div className="relative bg-[#ffffff03] backdrop-blur-md border border-white/10 rounded-[2rem] p-6 sm:p-8 shadow-2xl group-hover:border-neon-blue/40 transition-all duration-500 overflow-visible">
                         {/* Internal Digital Particles */}
                         <div className="absolute inset-0 bg-[radial-gradient(circle_at_2px_2px,rgba(0,243,255,0.05)_1px,transparent_0)] bg-[size:16px_16px] pointer-events-none" />
 
-                        <div className="relative z-10 flex flex-col gap-8">
+                        <div className="relative z-10 flex flex-col gap-6">
                             <div className="flex items-start justify-between gap-4 flex-wrap">
-                                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-black/40 border border-white/10 flex items-center justify-center p-4 relative flex-shrink-0 overflow-hidden group-hover:shadow-[0_0_40px_rgba(0,243,255,0.3)] transition-all duration-700">
+                                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-black/40 border border-white/10 flex items-center justify-center p-3 relative flex-shrink-0 overflow-hidden group-hover:shadow-[0_0_40px_rgba(0,243,255,0.3)] transition-all duration-700">
                                     <div className="absolute inset-0 bg-gradient-to-br from-neon-blue/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                                     {item.logo && !imageError ? (
                                         <img
@@ -73,30 +73,30 @@ const EducationCard = ({ item, index }) => {
                                             className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700"
                                         />
                                     ) : (
-                                        <item.icon className="text-neon-blue group-hover:animate-pulse" size={40} />
+                                        <item.icon className="text-neon-blue group-hover:animate-pulse" size={32} />
                                     )}
                                 </div>
                                 <div className="text-right flex flex-col items-end min-w-0 flex-shrink">
-                                    <span className="px-4 py-1.5 rounded-full bg-neon-blue/10 border border-neon-blue/20 text-[10px] font-black text-neon-blue uppercase tracking-[0.2em] shadow-[0_0_15px_rgba(0,243,255,0.1)] text-right">
+                                    <span className="px-3.5 py-1.5 rounded-full bg-neon-blue/10 border border-neon-blue/20 text-[10px] font-bold text-neon-blue uppercase tracking-[0.18em] shadow-[0_0_15px_rgba(0,243,255,0.1)] text-right">
                                         {item.location}
                                     </span>
-                                    <div className="text-sm font-black text-white/40 mt-3 tracking-[0.4em]">{item.year}</div>
+                                    <div className="text-xs font-bold text-white/50 mt-2.5 tracking-[0.22em]">{item.year}</div>
                                 </div>
                             </div>
 
-                            <div className="space-y-5">
-                                <h3 className="text-[clamp(1.5rem,5vw,2.5rem)] font-black text-white leading-[1.1] tracking-tighter group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-neon-blue group-hover:to-white transition-all duration-500">
+                            <div className="space-y-3">
+                                <h3 className="text-xl sm:text-2xl lg:text-[1.65rem] font-black text-white leading-snug tracking-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-neon-blue group-hover:to-white transition-all duration-500">
                                     {item.title}
                                 </h3>
-                                <p className="text-[11px] font-black text-neon-purple uppercase tracking-[0.4em] mb-2">{item.institution}</p>
-                                <p className="text-gray-400 text-base font-medium leading-relaxed italic border-l-2 border-neon-blue/20 pl-6" style={{ overflowWrap: 'break-word' }}>
+                                <p className="text-[11px] font-bold text-neon-purple uppercase tracking-[0.22em]">{item.institution}</p>
+                                <p className="text-gray-400 text-sm sm:text-base font-normal leading-relaxed border-l-2 border-neon-blue/25 pl-4" style={{ overflowWrap: 'break-word' }}>
                                     {item.description}
                                 </p>
                             </div>
 
-                            <div className="flex flex-wrap gap-3 pt-4 overflow-visible">
+                            <div className="flex flex-wrap gap-2 pt-2 overflow-visible">
                                 {item.tags.map((tag, tIndex) => (
-                                    <span key={tIndex} className="text-[10px] font-black uppercase tracking-widest px-4 py-2 bg-white/5 rounded-xl border border-white/5 text-gray-400 group-hover:text-white group-hover:bg-neon-blue/10 group-hover:border-neon-blue/20 transition-all whitespace-nowrap">
+                                    <span key={tIndex} className="text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 bg-white/5 rounded-lg border border-white/10 text-gray-400 group-hover:text-white group-hover:bg-neon-blue/10 group-hover:border-neon-blue/25 transition-all whitespace-nowrap">
                                         {tag}
                                     </span>
                                 ))}
@@ -165,19 +165,19 @@ const Education = () => {
     ]
 
     return (
-        <section id="education" ref={containerRef} className="py-20 md:py-40 bg-transparent relative flex items-center justify-center">
+        <section id="education" ref={containerRef} className="py-20 md:py-28 bg-transparent relative flex items-center justify-center">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full">
-                <div className="flex flex-col items-center mb-32">
+                <div className="flex flex-col items-center mb-16 md:mb-20">
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
+                        initial={{ opacity: 0, scale: 0.95 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true, amount: 0.15 }}
                         transition={{ duration: 0.7 }}
-                        className="text-center space-y-6"
+                        className="text-center space-y-4"
                     >
-                        <span className="text-xs font-black uppercase tracking-[1.2em] text-neon-blue animate-pulse">Lifetime Education</span>
-                        <h2 className="text-5xl sm:text-7xl md:text-9xl font-black text-white leading-[0.85] tracking-tighter overflow-visible pb-4">
-                            ACADEMIC <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-purple italic animate-gradient-flow bg-[length:200%_auto] py-4 pr-4 inline-block">JOURNEY&nbsp;</span>
+                        <span className="text-xs font-bold uppercase tracking-[0.28em] text-neon-blue animate-pulse">Lifetime Education</span>
+                        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.02] tracking-tight overflow-visible pb-2">
+                            ACADEMIC <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-purple italic animate-gradient-flow bg-[length:200%_auto] py-1 pr-3 inline-block">JOURNEY&nbsp;</span>
                         </h2>
                     </motion.div>
                 </div>
@@ -191,7 +191,7 @@ const Education = () => {
                         />
                     </div>
 
-                    <div className="space-y-24 md:space-y-32 relative">
+                    <div className="space-y-12 md:space-y-16 relative">
                         {education.map((item, index) => (
                             <EducationCard key={index} item={item} index={index} />
                         ))}
@@ -203,7 +203,7 @@ const Education = () => {
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true, amount: 0.15 }}
-                    className="flex justify-center mt-32"
+                    className="flex justify-center mt-16"
                 >
                     <div className="relative group cursor-pointer">
                         <div className="p-6 rounded-full bg-black border border-white/10 shadow-[0_0_60px_rgba(0,243,255,0.15)] group-hover:border-neon-blue/50 transition-all duration-500">

@@ -73,40 +73,40 @@ const CertificateCard = ({ cert, index, onClick }) => {
                                 </div>
                             </div>
                             <div className="flex flex-col items-end gap-1.5 text-right min-w-0 pl-1">
-                                <div className="inline-block px-2 py-0.5 rounded-md bg-neon-purple/10 border border-neon-purple/20 text-[9px] font-black text-neon-purple uppercase tracking-widest leading-tight whitespace-normal">
+                                <div className="inline-block px-2.5 py-0.5 rounded-md bg-neon-purple/10 border border-neon-purple/20 text-[10px] font-bold text-neon-purple uppercase tracking-wider leading-tight whitespace-normal">
                                     {cert.issuer}
                                 </div>
-                                <div className="flex items-center gap-1 text-neon-blue/40 mt-0.5 flex-wrap justify-end">
-                                    <ShieldCheck size={10} className="shrink-0" />
-                                    <span className="text-[8px] font-black uppercase tracking-widest leading-tight opacity-80 whitespace-normal">VALID: {cert.id ? cert.id.split('-').pop() : 'N/A'}</span>
+                                <div className="flex items-center gap-1 text-neon-blue/60 mt-0.5 flex-wrap justify-end">
+                                    <ShieldCheck size={11} className="shrink-0" />
+                                    <span className="text-[10px] font-bold uppercase tracking-wider leading-tight opacity-85 whitespace-normal">VERIFIED</span>
                                 </div>
                             </div>
                         </div>
 
                         <div className="space-y-3 flex-1 mt-2">
                             <div>
-                                <h3 className="text-sm sm:text-base font-black text-white group-hover:text-neon-blue transition-colors duration-300 leading-tight tracking-tight line-clamp-2">
+                                <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-neon-blue transition-colors duration-300 leading-snug tracking-tight line-clamp-2">
                                     {cert.title}
                                 </h3>
                                 <div className="flex items-center gap-2 mt-1.5">
                                     <div className="h-[1.5px] w-4 bg-neon-blue/30 group-hover:w-8 transition-all duration-500" />
-                                    <p className="text-gray-500 text-[8px] uppercase tracking-[0.3em] font-black">
+                                    <p className="text-gray-400 text-[10px] uppercase tracking-[0.2em] font-bold">
                                         {cert.date}
                                     </p>
                                 </div>
                             </div>
 
                             {/* Streamlined Achievement Summary */}
-                            <div className="p-3 rounded-xl bg-white/2 border border-white/5 space-y-2 group-hover:bg-white/4 transition-all duration-500 mt-3">
-                                <p className="text-gray-400 text-[9px] leading-relaxed font-medium italic line-clamp-3">
+                            <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 space-y-2.5 group-hover:bg-white/[0.04] transition-all duration-500 mt-3">
+                                <p className="text-gray-400 text-xs leading-relaxed font-normal line-clamp-3">
                                     "{cert.summary}"
                                 </p>
                                 <div className="flex items-center justify-between pt-2 border-t border-white/5">
                                     <div className="flex items-center gap-1.5">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-neon-blue/50 animate-pulse" />
-                                        <span className="text-[8px] font-black text-neon-blue/60 uppercase tracking-widest">Protocol</span>
+                                        <div className="w-1.5 h-1.5 rounded-full bg-neon-blue/60 animate-pulse" />
+                                        <span className="text-[10px] font-bold text-neon-blue/75 uppercase tracking-wider">Protocol</span>
                                     </div>
-                                    <span className="text-[9px] font-black text-white px-2 py-0.5 rounded-md bg-white/5 border border-white/5">{cert.metric}</span>
+                                    <span className="text-[10px] font-bold text-white px-2 py-0.5 rounded-md bg-white/5 border border-white/5">{cert.metric}</span>
                                 </div>
                             </div>
                         </div>
@@ -114,7 +114,7 @@ const CertificateCard = ({ cert, index, onClick }) => {
                         <div className="pt-4 flex items-center justify-between mt-auto border-t border-white/5">
                             <div className="flex flex-wrap gap-1.5 w-[75%]">
                                 {cert.tech.slice(0, 3).map((t, i) => (
-                                    <span key={i} className="text-[8px] font-black text-gray-500 border border-white/10 px-2 py-1 rounded-md uppercase tracking-wider bg-black/40 group-hover:text-neon-blue group-hover:border-neon-blue/30 transition-all">
+                                    <span key={i} className="text-[10px] font-bold text-gray-400 border border-white/10 px-2.5 py-1 rounded-md uppercase tracking-wider bg-black/40 group-hover:text-neon-blue group-hover:border-neon-blue/30 transition-all">
                                         {t}
                                     </span>
                                 ))}
@@ -203,20 +203,20 @@ const Certificates = () => {
     ]
 
     return (
-        <section id="certificates" className="py-24 lg:py-48 bg-transparent relative flex items-center justify-center overflow-x-clip">
+        <section id="certificates" className="py-20 md:py-28 bg-transparent relative flex items-center justify-center overflow-x-clip">
             <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
-                <div className="mb-24 lg:mb-32 space-y-6">
+                <div className="mb-14 md:mb-16 space-y-4">
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true, amount: 0.15 }}
-                        className="flex items-center gap-6"
+                        className="flex items-center gap-4"
                     >
-                        <div className="w-12 lg:w-16 h-0.5 bg-linear-to-r from-neon-blue to-transparent" />
-                        <span className="text-[10px] lg:text-xs font-black uppercase tracking-[1.5em] text-neon-blue/60">Professional Credentials</span>
+                        <div className="w-10 lg:w-12 h-0.5 bg-linear-to-r from-neon-blue to-transparent" />
+                        <span className="text-[11px] lg:text-xs font-bold uppercase tracking-[0.28em] text-neon-blue/80">Professional Credentials</span>
                     </motion.div>
-                    <h2 className="text-6xl lg:text-8xl font-black text-white tracking-tighter leading-none uppercase overflow-visible py-4">
-                        Verified <br /> <span className="text-transparent bg-clip-text bg-linear-to-r from-neon-purple via-neon-blue to-neon-purple italic pr-4">Expertise&nbsp;</span>
+                    <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.02] uppercase overflow-visible py-2">
+                        Verified <br /> <span className="text-transparent bg-clip-text bg-linear-to-r from-neon-purple via-neon-blue to-neon-purple italic pr-3">Expertise&nbsp;</span>
                     </h2>
                 </div>
 
@@ -276,47 +276,47 @@ const Certificates = () => {
                                     </div>
 
                                     {/* Intelligence Panel */}
-                                    <div className="w-full lg:w-2/5 p-12 lg:p-16 flex flex-col justify-between relative bg-linear-to-br from-[#0f0f0f] to-black">
-                                        <div className="space-y-10">
+                                    <div className="w-full lg:w-2/5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative bg-linear-to-br from-[#0f0f0f] to-black">
+                                        <div className="space-y-6">
                                             <div className="flex justify-between items-start">
-                                                <div className="w-20 h-20 rounded-2xl bg-black border border-white/5 p-4 flex items-center justify-center shadow-inner">
+                                                <div className="w-16 h-16 rounded-2xl bg-black border border-white/5 p-3 flex items-center justify-center shadow-inner">
                                                     <img src={selectedCert.logo} alt={selectedCert.issuer} className="w-full h-full object-contain" />
                                                 </div>
                                                 <motion.button
                                                     onClick={() => setSelectedCert(null)}
                                                     whileHover={{ rotate: 90, scale: 1.1 }}
                                                     whileTap={{ scale: 0.9 }}
-                                                    className="p-4 rounded-full bg-white/5 hover:bg-white/10 transition-colors border border-white/10"
+                                                    className="p-3 rounded-full bg-white/5 hover:bg-white/10 transition-colors border border-white/10 cursor-pointer"
                                                 >
-                                                    <X size={24} />
+                                                    <X size={20} />
                                                 </motion.button>
                                             </div>
 
-                                            <div className="space-y-6">
+                                            <div className="space-y-4">
                                                 <div>
-                                                    <span className="text-neon-blue font-black uppercase tracking-[0.4em] text-[10px]">Credential Path</span>
-                                                    <h3 className="text-4xl lg:text-5xl font-black text-white leading-tight mt-2 tracking-tighter">
+                                                    <span className="text-neon-blue font-bold uppercase tracking-[0.22em] text-[10px]">Credential Path</span>
+                                                    <h3 className="text-2xl lg:text-3xl font-black text-white leading-tight mt-1.5 tracking-tight">
                                                         {selectedCert.title}
                                                     </h3>
                                                 </div>
 
-                                                <div className="flex items-center gap-3 py-4 border-y border-white/5">
+                                                <div className="flex items-center gap-3 py-3 border-y border-white/5">
                                                     <div className="w-2 h-2 rounded-full bg-neon-purple animate-pulse" />
                                                     <p className="text-white/80 font-bold text-sm tracking-wide">
                                                         {selectedCert.issuer} <span className="text-white/20 mx-2">|</span> {selectedCert.date}
                                                     </p>
                                                 </div>
 
-                                                <p className="text-gray-400 text-lg leading-relaxed font-medium italic">
+                                                <p className="text-gray-400 text-sm sm:text-base leading-relaxed font-normal">
                                                     "{selectedCert.description}"
                                                 </p>
                                             </div>
 
-                                            <div className="space-y-4">
-                                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white/40">Acquired Skills</span>
+                                            <div className="space-y-3">
+                                                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/40">Acquired Skills</span>
                                                 <div className="flex flex-wrap gap-2">
                                                     {selectedCert.tech.map((t, idx) => (
-                                                        <span key={idx} className="bg-white/5 border border-white/10 px-5 py-2.5 rounded-2xl text-[11px] font-black text-gray-400 hover:text-white hover:bg-neon-blue/20 hover:border-neon-blue/40 transition-all cursor-default uppercase tracking-wider">
+                                                        <span key={idx} className="bg-white/5 border border-white/10 px-4 py-1.5 rounded-xl text-[11px] font-bold text-gray-300 hover:text-white hover:bg-neon-blue/20 hover:border-neon-blue/40 transition-all cursor-default uppercase tracking-wider">
                                                             {t}
                                                         </span>
                                                     ))}
@@ -324,16 +324,16 @@ const Certificates = () => {
                                             </div>
                                         </div>
 
-                                        <div className="mt-16 space-y-4">
+                                        <div className="mt-8 space-y-3">
                                             <motion.button
-                                                whileHover={{ y: -5 }}
+                                                whileHover={{ y: -3 }}
                                                 whileTap={{ scale: 0.98 }}
-                                                className="w-full py-6 bg-neon-blue text-black font-black uppercase tracking-[0.4em] text-xs rounded-2xl shadow-[0_20px_40px_rgba(0,243,255,0.15)] relative overflow-hidden group"
+                                                className="w-full py-4 bg-neon-blue text-black font-black uppercase tracking-[0.24em] text-xs rounded-2xl shadow-[0_20px_40px_rgba(0,243,255,0.15)] relative overflow-hidden group cursor-pointer"
                                             >
                                                 <span className="relative z-10">Verify Document</span>
                                                 <div className="absolute inset-0 bg-white -translate-x-full group-hover:translate-x-full transition-transform duration-1000 opacity-30 skew-x-30" />
                                             </motion.button>
-                                            <p className="text-center text-[9px] font-black text-white/20 uppercase tracking-[0.3em]">Block-Chain Verified • 2024</p>
+                                            <p className="text-center text-[9px] font-bold text-white/30 uppercase tracking-[0.22em]">Block-Chain Verified • 2024</p>
                                         </div>
                                     </div>
                                 </div>
