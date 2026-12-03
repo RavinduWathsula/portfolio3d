@@ -53,7 +53,7 @@ const ModernInput = ({ label, type = 'text', placeholder, value, onChange, icon:
                             onChange={onChange}
                             onFocus={() => setIsFocused(true)}
                             onBlur={() => setIsFocused(false)}
-                            className={`w-full bg-transparent text-white placeholder-white/30 px-4 py-3 focus:outline-none text-sm font-medium resize-none break-all min-w-0 ${Icon ? 'pl-12' : ''}`}
+                            className={`w-full bg-transparent text-white placeholder-white/30 px-4 py-3 focus:outline-none text-base sm:text-sm font-medium resize-none break-words min-w-0 ${Icon ? 'pl-12' : ''}`}
                         />
                     ) : (
                         <input
@@ -64,7 +64,7 @@ const ModernInput = ({ label, type = 'text', placeholder, value, onChange, icon:
                             onChange={onChange}
                             onFocus={() => setIsFocused(true)}
                             onBlur={() => setIsFocused(false)}
-                            className={`w-full bg-transparent text-white placeholder-white/30 px-4 py-3 focus:outline-none text-sm font-medium break-all min-w-0 ${Icon ? 'pl-12' : ''}`}
+                            className={`w-full bg-transparent text-white placeholder-white/30 px-4 py-3 focus:outline-none text-base sm:text-sm font-medium break-words min-w-0 ${Icon ? 'pl-12' : ''}`}
                         />
                     )}
                 </div>
@@ -155,45 +155,45 @@ const Contact = () => {
     ];
 
     return (
-        <section id="contact" className="py-20 md:py-28 bg-transparent flex items-center justify-center overflow-x-clip">
-            <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
+        <section id="contact" className="py-16 md:py-28 bg-transparent flex items-center justify-center overflow-x-clip">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full">
 
                 {/* ── Section Header ── */}
-                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-12 md:mb-16 gap-8">
+                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-10 sm:mb-12 md:mb-16 gap-6">
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, amount: 0.15 }}
-                        className="space-y-4"
+                        viewport={{ once: true, amount: 'some' }}
+                        className="space-y-4 w-full"
                     >
                         <motion.div
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true, amount: 0.15 }}
+                            viewport={{ once: true, amount: 'some' }}
                             className="flex items-center gap-4"
                         >
                             <div className="w-10 h-px bg-neon-blue" />
-                            <span className="text-xs font-bold uppercase tracking-[0.28em] text-neon-blue">Get in Touch</span>
+                            <span className="text-xs font-bold uppercase tracking-[0.25em] text-neon-blue">Get in Touch</span>
                         </motion.div>
                         
-                        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.02] overflow-hidden py-2">
+                        <h2 className="text-[clamp(1.7rem,7.2vw,4.5rem)] font-black text-white tracking-tight leading-[1.02] overflow-visible py-2">
                             INITIATE <br />
-                            <span className="text-transparent bg-clip-text bg-linear-to-r from-neon-purple via-neon-blue to-neon-purple italic pr-3">COLLABORATION&nbsp;</span>
+                            <span className="text-transparent bg-clip-text bg-linear-to-r from-neon-purple via-neon-blue to-neon-purple italic pr-2 sm:pr-3">COLLABORATION&nbsp;</span>
                         </h2>
 
                     </motion.div>
                 </div>
 
                 {/* ── Contact Form & Info ── */}
-                <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 mt-8">
+                <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8 lg:gap-12 mt-4 sm:mt-8">
 
                     {/* ─── Left: Contact Info Cards ─── */}
                     <motion.div
-                        initial={{ opacity: 0, x: -30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, amount: 0.15 }}
-                        transition={{ duration: 0.7 }}
-                        className="lg:col-span-2 space-y-4"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 'some' }}
+                        transition={{ duration: 0.6 }}
+                        className="lg:col-span-2 space-y-4 min-w-0"
                     >
                         <h3 className="text-sm font-black text-white uppercase tracking-[0.3em] mb-6">Connect</h3>
                         {contactCards.map((card, i) => (
@@ -227,13 +227,13 @@ const Contact = () => {
 
                     {/* ─── Right: Contact Form ─── */}
                     <motion.div
-                        initial={{ opacity: 0, x: 30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, amount: 0.15 }}
-                        transition={{ duration: 0.7 }}
-                        className="lg:col-span-3"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 'some' }}
+                        transition={{ duration: 0.6 }}
+                        className="lg:col-span-3 min-w-0"
                     >
-                        <div className="group relative p-8 lg:p-10 rounded-[2.5rem] border border-white/10 bg-[#ffffff02] backdrop-blur-md shadow-2xl transition-all duration-500">
+                        <div className="group relative p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-[2.5rem] border border-white/10 bg-[#ffffff02] backdrop-blur-md shadow-2xl transition-all duration-500">
                             <motion.div 
                                 className="absolute -inset-px rounded-[2.5rem] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                                 style={{

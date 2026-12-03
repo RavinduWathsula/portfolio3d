@@ -255,23 +255,23 @@ const Projects = () => {
     return (
         <section
             id="projects"
-            className="py-20 md:py-28 bg-transparent flex items-center justify-center overflow-x-clip w-full"
+            className="py-16 md:py-28 bg-transparent flex items-center justify-center overflow-x-clip w-full"
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full">
-                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-12 md:mb-14 gap-6 w-full">
+                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-10 sm:mb-12 md:mb-14 gap-6 w-full">
                     <div className="space-y-4">
                         <motion.div
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true, amount: 0.15 }}
+                            viewport={{ once: true, amount: 'some' }}
                             className="flex items-center gap-4"
                         >
                             <div className="w-10 h-px bg-neon-blue" />
-                            <span className="text-xs font-bold uppercase tracking-[0.28em] text-neon-blue">
+                            <span className="text-xs font-bold uppercase tracking-[0.25em] text-neon-blue">
                                 Selected Works
                             </span>
                         </motion.div>
-                        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.02] overflow-visible py-2">
+                        <h2 className="text-[clamp(2rem,8.5vw,4.5rem)] font-black text-white tracking-tight leading-[1.02] overflow-visible py-2">
                             FEATURED <br />{' '}
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-purple via-neon-blue to-neon-purple italic pr-2 sm:pr-3">
                                 ENGINEERING&nbsp;
@@ -330,25 +330,25 @@ const Projects = () => {
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.12 }}
-                    className="mt-14 sm:mt-16 md:mt-20 p-5 sm:p-8 bg-[#050505]/80 backdrop-blur-md border border-white/10 rounded-[2rem] flex flex-col items-center justify-center relative overflow-hidden group shadow-[0_10px_30px_-10px_rgba(0,243,255,0.05)] hover:border-neon-blue/40 transition-all duration-500"
+                    viewport={{ once: true, amount: 'some' }}
+                    className="mt-14 sm:mt-16 md:mt-20 p-4 sm:p-8 bg-[#050505]/80 backdrop-blur-md border border-white/10 rounded-2xl sm:rounded-[2rem] flex flex-col items-center justify-center relative overflow-hidden group shadow-[0_10px_30px_-10px_rgba(0,243,255,0.05)] hover:border-neon-blue/40 transition-all duration-500 w-full min-w-0 max-w-full"
                 >
                     <div className="absolute inset-0 bg-gradient-to-br from-neon-blue/5 via-transparent to-neon-purple/5 opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
 
-                    <div className="flex items-center gap-3.5 mb-8 w-full justify-center relative z-10">
+                    <div className="flex items-center gap-3 mb-6 sm:mb-8 w-full justify-center relative z-10 min-w-0">
                         <Github
-                            className="text-white group-hover:text-neon-blue transition-colors duration-500"
-                            size={30}
+                            className="text-white group-hover:text-neon-blue transition-colors duration-500 shrink-0"
+                            size={26}
                         />
-                        <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight uppercase">
+                        <h3 className="text-lg sm:text-2xl lg:text-3xl font-black text-white tracking-tight uppercase text-center">
                             Open Source{' '}
-                            <span className="text-neon-blue italic pr-2">
+                            <span className="text-neon-blue italic pr-1 sm:pr-2">
                                 Progress
                             </span>
                         </h3>
                     </div>
 
-                    <div className="w-full overflow-visible flex flex-col items-center justify-center relative z-10 gap-6">
+                    <div className="w-full min-w-0 max-w-full overflow-hidden flex flex-col items-center justify-center relative z-10 gap-5 sm:gap-6">
                         {/* Year Selector UI */}
                         <div className="flex flex-wrap items-center justify-center gap-2 lg:gap-4 p-1.5 rounded-2xl bg-black/40 border border-white/5 backdrop-blur-md">
                             <CalendarIcon
@@ -416,25 +416,25 @@ const Projects = () => {
                 <motion.div
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    className="mt-12 sm:mt-16 flex justify-center"
+                    viewport={{ once: true, amount: 'some' }}
+                    className="mt-10 sm:mt-14 flex justify-center"
                 >
                     <a
                         href={`https://github.com/${GITHUB_USERNAME}?tab=repositories`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group relative inline-flex items-center gap-3 px-6 sm:px-10 py-4 sm:py-5 bg-white/5 border border-white/10 rounded-2xl overflow-hidden shadow-2xl hover:border-neon-blue/50 transition-all no-underline"
+                        className="group relative inline-flex items-center justify-center gap-2.5 sm:gap-3 px-5 sm:px-10 py-3.5 sm:py-5 bg-white/5 border border-white/10 rounded-2xl overflow-hidden shadow-2xl hover:border-neon-blue/50 transition-all no-underline text-center max-w-full"
                     >
                         <Github
                             size={18}
-                            className="relative z-10 text-neon-blue"
+                            className="relative z-10 text-neon-blue shrink-0"
                         />
-                        <span className="relative z-10 font-black text-xs sm:text-sm uppercase tracking-[0.2em] text-gray-300 group-hover:text-white transition-colors">
+                        <span className="relative z-10 font-black text-[11px] sm:text-sm uppercase tracking-[0.12em] sm:tracking-[0.2em] text-gray-300 group-hover:text-white transition-colors">
                             Explore All Repositories on GitHub
                         </span>
                         <ArrowUpRight
                             size={18}
-                            className="relative z-10 text-gray-400 group-hover:text-neon-blue group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                            className="relative z-10 text-gray-400 group-hover:text-neon-blue group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
                         />
                         <div className="absolute inset-0 bg-neon-blue/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
                     </a>

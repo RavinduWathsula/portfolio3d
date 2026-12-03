@@ -31,18 +31,17 @@ const Hero = () => {
     return (
         <section
             id="home"
-            className="min-h-screen flex items-center justify-center pt-28 pb-16 md:pt-28 md:pb-20"
+            className="min-h-screen flex items-center justify-center pt-24 pb-12 sm:pt-28 md:pb-20"
         >
-            <div className="max-w-container px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-                {/* Left Side: Profile Picture with Inside Caption */}
+            <div className="max-w-container px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
+                {/* Left Side: Profile Picture */}
                 <motion.div
-                    initial={{ opacity: 0, x: -40 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                    initial={{ opacity: 0, x: -30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                     className="lg:col-span-5 relative group flex justify-center lg:justify-end order-2 lg:order-1 min-w-0"
                 >
-                    <div className="relative w-60 h-64 sm:w-72 sm:h-76 md:w-80 md:h-84 lg:w-[330px] lg:h-[360px] xl:w-[360px] xl:h-[390px] max-w-[85vw]">
+                    <div className="relative w-56 h-64 sm:w-72 sm:h-80 md:w-80 md:h-[340px] lg:w-[330px] lg:h-[360px] xl:w-[360px] xl:h-[390px] max-w-[85vw]">
                         {/* Ambient Glow & Framing */}
                         <div className="absolute inset-0 bg-gradient-to-tr from-neon-blue/25 via-transparent to-neon-purple/25 rounded-3xl blur-2xl opacity-50 group-hover:opacity-80 transition-opacity duration-500" />
                         <div className="absolute inset-0 border-2 border-neon-blue/30 rounded-3xl -rotate-3 group-hover:rotate-0 transition-transform duration-500" />
@@ -57,19 +56,17 @@ const Hero = () => {
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-[#040711] via-[#040711]/25 to-transparent pointer-events-none" />
 
-                            {/* Top-left subtle availability chip inside frame */}
-                            <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#060a14]/75 backdrop-blur-md border border-white/15 z-10">
+                            {/* Bottom-left subtle availability chip inside frame (away from face) */}
+                            <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#060a14]/85 backdrop-blur-md border border-white/15 z-10">
                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse" />
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-gray-200">
                                     Available
                                 </span>
                             </div>
-
-
                         </div>
 
-                        {/* Academic Credential Badge */}
-                        <div className="absolute -top-3.5 -right-3.5 px-3.5 py-2.5 bg-[#070b14]/90 border border-white/15 rounded-2xl flex items-center justify-center backdrop-blur-xl shadow-[0_12px_30px_rgba(0,0,0,0.6)] z-20 group-hover:border-neon-blue/40 transition-colors">
+                        {/* Academic Credential Badge (bottom-right, clear of head) */}
+                        <div className="absolute -bottom-3 right-2 sm:-bottom-3.5 sm:-right-3.5 px-3 py-2 sm:px-3.5 sm:py-2.5 bg-[#070b14]/90 border border-white/15 rounded-2xl flex items-center justify-center backdrop-blur-md shadow-[0_12px_30px_rgba(0,0,0,0.6)] z-20 group-hover:border-neon-blue/40 transition-colors">
                             <div className="text-center">
                                 <p className="text-sm sm:text-base font-bold text-neon-blue tracking-tight leading-none">
                                     🎓 KDU
@@ -84,51 +81,48 @@ const Hero = () => {
 
                 {/* Right Side: Hero Content */}
                 <motion.div
-                    initial={{ opacity: 0, x: 40 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                    initial={{ opacity: 0, x: 30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                     className="lg:col-span-7 text-center lg:text-left order-1 lg:order-2 min-w-0"
                 >
                     {/* Professional Status Pill */}
                     <motion.div
-                        initial={{ opacity: 0, y: 16 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.15 }}
-                        transition={{ duration: 0.6, delay: 0.15 }}
-                        className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md mb-6 shadow-inner"
+                        initial={{ opacity: 0, y: 14 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.55, delay: 0.15 }}
+                        className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md mb-5 sm:mb-6 shadow-inner max-w-full"
                     >
-                        <span className="w-2 h-2 rounded-full bg-neon-blue shadow-[0_0_10px_#00f3ff] animate-pulse" />
-                        <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-gray-300">
+                        <span className="w-2 h-2 rounded-full bg-neon-blue shadow-[0_0_10px_#00f3ff] animate-pulse shrink-0" />
+                        <span className="text-[9.5px] sm:text-xs font-semibold uppercase tracking-[0.11em] sm:tracking-[0.2em] text-gray-300 truncate">
                             Software Engineer • Full-Stack &amp; 3D Web
                         </span>
                     </motion.div>
 
                     {/* Headline with Rotating 3D Word Switch */}
-                    <div className="mb-5">
+                    <div className="mb-4 sm:mb-5">
                         <motion.h1
-                            initial={{ opacity: 0, y: 24 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.15 }}
-                            transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                            className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4rem] font-black tracking-tight leading-[1.04] text-white"
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                            className="text-[clamp(1.42rem,6.3vw,3.75rem)] font-black tracking-tight leading-[1.08] text-white break-words"
                         >
                             THE FUTURE <br />
                             <span
-                                className="inline-block relative overflow-hidden align-bottom min-h-[1.18em]"
+                                className="inline-block max-w-full relative overflow-hidden align-bottom min-h-[2.2em] sm:min-h-[1.22em]"
                                 style={{ perspective: '900px' }}
                             >
                                 <AnimatePresence mode="wait">
                                     <motion.span
                                         key={ROTATING_TITLES[titleIndex]}
-                                        initial={{ opacity: 0, y: 24, rotateX: -65 }}
+                                        initial={{ opacity: 0, y: 20, rotateX: -60 }}
                                         animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                                        exit={{ opacity: 0, y: -24, rotateX: 65 }}
+                                        exit={{ opacity: 0, y: -20, rotateX: 60 }}
                                         transition={{
-                                            duration: 0.45,
+                                            duration: 0.4,
                                             ease: [0.16, 1, 0.3, 1],
                                         }}
-                                        className="inline-block pr-3 sm:pr-4 pb-1 text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-purple italic animate-gradient-flow bg-[length:200%_auto] drop-shadow-[0_0_24px_rgba(0,243,255,0.28)]"
+                                        className="inline-block pr-2 sm:pr-4 pb-1 text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-purple italic animate-gradient-flow bg-[length:200%_auto] drop-shadow-[0_0_24px_rgba(0,243,255,0.28)]"
                                         style={{ transformOrigin: '50% 50%' }}
                                     >
                                         {ROTATING_TITLES[titleIndex]}
@@ -141,9 +135,8 @@ const Hero = () => {
                     {/* Subtitle */}
                     <motion.p
                         initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        viewport={{ once: true, amount: 0.15 }}
-                        transition={{ duration: 0.7, delay: 0.35 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.65, delay: 0.25 }}
                         className="text-sm sm:text-base md:text-lg text-gray-400 max-w-xl mx-auto lg:mx-0 mb-8 md:mb-10 leading-relaxed font-normal"
                     >
                         Software Engineer crafting{' '}

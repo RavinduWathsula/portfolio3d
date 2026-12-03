@@ -20,7 +20,7 @@ const BIO_PARAGRAPHS = [
 ]
 
 const StatItem = ({ icon: Icon, value, label, color, glowColor }) => (
-    <div className="flex items-center gap-4 sm:gap-5 group cursor-default">
+    <div className="flex items-center gap-3 sm:gap-5 group cursor-default min-w-0">
         <div className="relative flex-shrink-0">
             <div
                 className={`absolute inset-0 bg-${glowColor === 'neon-blue'
@@ -32,24 +32,24 @@ const StatItem = ({ icon: Icon, value, label, color, glowColor }) => (
             />
 
             <div
-                className={`p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.02] border border-white/5 group-hover:border-${glowColor}/40 transition-all duration-700 shadow-2xl relative z-10 overflow-hidden`}
+                className={`p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.02] border border-white/5 group-hover:border-${glowColor}/40 transition-all duration-700 shadow-2xl relative z-10 overflow-hidden`}
             >
                 <div
                     className={`absolute inset-0 bg-gradient-to-br from-${glowColor}/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700`}
                 />
                 <Icon
                     className={`text-${color} group-hover:scale-125 group-hover:rotate-12 transition-all duration-700 relative z-10`}
-                    size={20}
+                    size={18}
                 />
             </div>
         </div>
-        <div className="flex flex-col">
+        <div className="flex flex-col min-w-0">
             <span
-                className={`text-2xl sm:text-3xl font-black text-white leading-none tracking-tight group-hover:text-${color} transition-colors duration-500`}
+                className={`text-xl sm:text-3xl font-black text-white leading-none tracking-tight group-hover:text-${color} transition-colors duration-500`}
             >
                 {value}
             </span>
-            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-gray-500 mt-1.5">
+            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-gray-500 mt-1 sm:mt-1.5">
                 {label}
             </span>
         </div>
@@ -65,7 +65,7 @@ const HolographicCard = ({ rotateX, rotateY }) => {
             {/* Multi-layered Glow */}
             <div className="absolute inset-0 bg-gradient-to-br from-neon-blue/20 via-neon-purple/20 to-neon-blue/20 blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
 
-            <div className="relative bg-white/[0.03] backdrop-blur-lg border border-white/10 rounded-[2rem] p-7 sm:p-8 overflow-hidden h-full shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+            <div className="relative bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-2xl sm:rounded-[2rem] p-5 sm:p-8 overflow-hidden h-full shadow-[0_0_50px_rgba(0,0,0,0.5)]">
                 {/* Modern Grid Overlay */}
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_2px_2px,rgba(255,255,255,0.05)_1px,transparent_0)] bg-[size:24px_24px] pointer-events-none" />
 
@@ -151,7 +151,7 @@ const About = () => {
     const rotateY = useTransform(smoothMouseX, [-400, 400], [-10, 10])
 
     const handleMouseMove = (e) => {
-        if (!containerRef.current) return
+        if (!containerRef.current || window.innerWidth < 1024) return
         const rect = containerRef.current.getBoundingClientRect()
         const x = e.clientX - (rect.left + rect.width / 2)
         const y = e.clientY - (rect.top + rect.height / 2)
@@ -164,11 +164,11 @@ const About = () => {
             id="about"
             ref={containerRef}
             onMouseMove={handleMouseMove}
-            className="min-h-screen py-20 md:py-28 relative flex items-center justify-center overflow-x-clip bg-transparent selection:bg-neon-blue/30"
+            className="min-h-screen py-16 md:py-28 relative flex items-center justify-center overflow-x-clip bg-transparent selection:bg-neon-blue/30"
             style={{ perspective: '1500px' }}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full">
-                <div className="flex flex-col space-y-14 sm:space-y-16 lg:space-y-18">
+                <div className="flex flex-col space-y-10 sm:space-y-14 lg:space-y-18">
                     {/* Fluid 3D Heading */}
                     <motion.div
                         style={{ rotateX, rotateY }}
@@ -178,15 +178,15 @@ const About = () => {
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true, amount: 'some' }}
-                            className="inline-flex items-center gap-3 px-5 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md mb-6"
+                            className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md mb-5 sm:mb-6"
                         >
                             <Zap className="text-neon-blue animate-pulse" size={14} />
-                            <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-neon-blue">
+                            <span className="text-[11px] font-bold uppercase tracking-[0.22em] sm:tracking-[0.25em] text-neon-blue">
                                 About Me &amp; Vision
                             </span>
                         </motion.div>
 
-                        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.02] tracking-tight drop-shadow-[0_20px_80px_rgba(0,0,0,0.8)] pb-2 overflow-visible">
+                        <h2 className="text-[clamp(2rem,8.5vw,4.5rem)] font-black text-white leading-[1.02] tracking-tight drop-shadow-[0_20px_80px_rgba(0,0,0,0.8)] pb-2 overflow-visible">
                             CRAFTING DIGITAL <br />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-purple italic animate-gradient-flow bg-[length:200%_auto] inline-block py-1 pr-3">
                                 EXCELLENCE&nbsp;
@@ -232,12 +232,12 @@ const About = () => {
                     </div>
 
                     {/* Stats Row */}
-                    <div className="pt-12 md:pt-14 border-t border-white/10">
+                    <div className="pt-10 sm:pt-12 md:pt-14 border-t border-white/10">
                         <motion.div
                             initial={{ opacity: 0, y: 24 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 'some' }}
-                            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 px-2"
+                            className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 md:gap-10 px-1 sm:px-2"
                         >
                             <StatItem
                                 icon={Award}

@@ -203,58 +203,57 @@ const Certificates = () => {
     ]
 
     return (
-        <section id="certificates" className="py-20 md:py-28 bg-transparent relative flex items-center justify-center overflow-x-clip">
-            <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
-                <div className="mb-14 md:mb-16 space-y-4">
+        <section id="certificates" className="py-16 md:py-28 bg-transparent relative flex items-center justify-center overflow-x-clip">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full">
+                <div className="mb-10 sm:mb-14 md:mb-16 space-y-4">
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, amount: 0.15 }}
+                        viewport={{ once: true, amount: 'some' }}
                         className="flex items-center gap-4"
                     >
                         <div className="w-10 lg:w-12 h-0.5 bg-linear-to-r from-neon-blue to-transparent" />
-                        <span className="text-[11px] lg:text-xs font-bold uppercase tracking-[0.28em] text-neon-blue/80">Professional Credentials</span>
+                        <span className="text-[11px] lg:text-xs font-bold uppercase tracking-[0.25em] text-neon-blue/80">Professional Credentials</span>
                     </motion.div>
-                    <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.02] uppercase overflow-visible py-2">
+                    <h2 className="text-[clamp(2rem,8.5vw,4.5rem)] font-black text-white tracking-tight leading-[1.02] uppercase overflow-visible py-2">
                         Verified <br /> <span className="text-transparent bg-clip-text bg-linear-to-r from-neon-purple via-neon-blue to-neon-purple italic pr-3">Expertise&nbsp;</span>
                     </h2>
                 </div>
 
-                <div className="flex flex-wrap justify-center gap-6 lg:gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
                     {certificates.map((cert, index) => (
-                        <div key={index} className="w-full sm:w-[calc(50%-1.5rem)] lg:w-[calc(33.33%-2rem)] xl:w-[calc(25%-1.5rem)] min-w-70 max-w-90">
-                            <CertificateCard
-                                cert={cert}
-                                index={index}
-                                onClick={setSelectedCert}
-                            />
-                        </div>
+                        <CertificateCard
+                            key={index}
+                            cert={cert}
+                            index={index}
+                            onClick={setSelectedCert}
+                        />
                     ))}
                 </div>
 
                 {/* Highly Immersive Modal Viewer */}
                 <AnimatePresence>
                     {selectedCert && (
-                        <div className="fixed inset-0 z-100 flex items-center justify-center p-4 md:p-8">
+                        <div className="fixed inset-0 z-100 flex items-center justify-center p-3 sm:p-4 md:p-8">
                             <motion.div
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
                                 onClick={() => setSelectedCert(null)}
-                                className="absolute inset-0 bg-black/95 backdrop-blur-2xl"
+                                className="absolute inset-0 bg-black/90 backdrop-blur-md"
                             />
 
                             <motion.div
-                                initial={{ opacity: 0, scale: 0.95, filter: "blur(10px)" }}
-                                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                                exit={{ opacity: 0, scale: 0.95, filter: "blur(10px)" }}
-                                transition={{ type: "spring", duration: 0.6 }}
-                                className="relative w-full max-w-6xl bg-[#0a0a0a] border border-white/10 rounded-[3.5rem] overflow-hidden shadow-[0_0_150px_rgba(0,243,255,0.1)]"
+                                initial={{ opacity: 0, scale: 0.95 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.95 }}
+                                transition={{ type: "spring", duration: 0.45 }}
+                                className="relative w-full max-w-6xl max-h-[90vh] overflow-y-auto overscroll-contain bg-[#0a0a0a] border border-white/10 rounded-2xl sm:rounded-[2.5rem] shadow-[0_0_100px_rgba(0,243,255,0.12)]"
                             >
-                                <div className="flex flex-col lg:flex-row min-h-150">
+                                <div className="flex flex-col lg:flex-row min-h-0 lg:min-h-[500px]">
                                     {/* Certificate Showcase */}
-                                    <div className="w-full lg:w-3/5 relative group p-10 flex items-center justify-center bg-black/40 border-b lg:border-b-0 lg:border-r border-white/5">
-                                        <div className="relative w-full aspect-[1.414/1] rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/20">
+                                    <div className="w-full lg:w-3/5 relative group p-4 sm:p-8 flex items-center justify-center bg-black/40 border-b lg:border-b-0 lg:border-r border-white/5">
+                                        <div className="relative w-full aspect-[1.414/1] rounded-xl sm:rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/20">
                                             <img
                                                 src={selectedCert.image}
                                                 alt={selectedCert.title}
@@ -263,20 +262,20 @@ const Certificates = () => {
                                             <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent" />
 
                                             {/* Watermark/Seal Effect */}
-                                            <div className="absolute bottom-10 left-10 flex items-center gap-4">
-                                                <div className="p-3 rounded-full bg-neon-blue/10 backdrop-blur-md border border-neon-blue/20">
-                                                    <ShieldCheck className="text-neon-blue" size={32} />
+                                            <div className="absolute bottom-3 left-3 sm:bottom-6 sm:left-6 flex items-center gap-2.5 sm:gap-4">
+                                                <div className="p-2 sm:p-3 rounded-full bg-neon-blue/10 backdrop-blur-md border border-neon-blue/20">
+                                                    <ShieldCheck className="text-neon-blue w-5 h-5 sm:w-7 sm:h-7" />
                                                 </div>
                                                 <div>
-                                                    <p className="text-[10px] font-black uppercase tracking-[0.4em] text-neon-blue mb-1">Authenticity Guaranteed</p>
-                                                    <p className="text-[8px] font-mono text-white/40 tracking-wider">HASH: {selectedCert.id}</p>
+                                                    <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.22em] sm:tracking-[0.35em] text-neon-blue mb-0.5">Authenticity Guaranteed</p>
+                                                    <p className="text-[8px] font-mono text-white/50 tracking-wider">VERIFIED CREDENTIAL</p>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
 
                                     {/* Intelligence Panel */}
-                                    <div className="w-full lg:w-2/5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative bg-linear-to-br from-[#0f0f0f] to-black">
+                                    <div className="w-full lg:w-2/5 p-5 sm:p-8 lg:p-10 flex flex-col justify-between relative bg-linear-to-br from-[#0f0f0f] to-black">
                                         <div className="space-y-6">
                                             <div className="flex justify-between items-start">
                                                 <div className="w-16 h-16 rounded-2xl bg-black border border-white/5 p-3 flex items-center justify-center shadow-inner">

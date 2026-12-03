@@ -103,20 +103,26 @@
   html {
     scroll-behavior: smooth;
     background-color: #020309;
+    width: 100%;
+    max-width: 100%;
     overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
     background-color: transparent;
     color: #ffffff;
     font-family: 'Inter', sans-serif;
+    width: 100%;
+    max-width: 100%;
     overflow-x: clip;
     margin: 0;
+    touch-action: pan-y;
   }
 
   section {
-    min-height: 100vh;
-    padding: 80px 5%;
+    min-height: auto;
+    padding: 64px 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -128,7 +134,8 @@
 
   @media (min-width: 768px) {
     section {
-      padding: 120px 5%;
+      min-height: 100vh;
+      padding: 96px 0;
     }
   }
 }

@@ -26,13 +26,13 @@ const SkillPod = ({ name, icon: Icon, color, level, index }) => {
             {/* Ambient hover glow behind pod */}
             <div className="absolute -inset-0.5 rounded-2xl blur opacity-0 group-hover:opacity-30 transition duration-500" style={{ backgroundColor: color }} />
 
-            <div className="relative p-5 rounded-2xl border border-white/5 group-hover:border-white/10 transition-colors flex flex-col gap-4 bg-[#0a0a0a]/80 backdrop-blur-md overflow-hidden">
+            <div className="relative p-4 sm:p-5 rounded-2xl border border-white/5 group-hover:border-white/10 transition-colors flex flex-col gap-3.5 sm:gap-4 bg-[#0a0a0a]/80 backdrop-blur-md overflow-hidden">
                 {/* Decorative background element */}
                 <div className="absolute top-0 right-0 w-32 h-32 opacity-0 rounded-full blur-3xl -mr-16 -mt-16 transition-opacity duration-500 group-hover:opacity-10 pointer-events-none" style={{ backgroundColor: color }} />
 
-                <div className="flex items-center gap-5 w-full relative z-10">
+                <div className="flex items-center gap-3.5 sm:gap-5 w-full relative z-10">
                     {/* Creative Logo Container */}
-                    <div className="relative w-14 h-14 rounded-xl flex items-center justify-center p-3 transition-transform duration-500 group-hover:scale-110 shrink-0">
+                    <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center p-2.5 sm:p-3 transition-transform duration-500 group-hover:scale-110 shrink-0">
                         {/* Glassy plate */}
                         <div className="absolute inset-0 bg-white/[0.03] border border-white/[0.08] rounded-xl" />
 
@@ -47,9 +47,9 @@ const SkillPod = ({ name, icon: Icon, color, level, index }) => {
                         </div>
                     </div>
 
-                    <div className="flex-1 flex flex-col justify-center gap-1.5">
-                        <div className="flex justify-between items-end w-full">
-                            <h4 className="text-sm font-black text-gray-300 group-hover:text-white uppercase tracking-widest">{name}</h4>
+                    <div className="flex-1 flex flex-col justify-center gap-1.5 min-w-0">
+                        <div className="flex justify-between items-end gap-2 w-full">
+                            <h4 className="text-xs sm:text-sm font-black text-gray-300 group-hover:text-white uppercase tracking-wider sm:tracking-widest truncate">{name}</h4>
 
                             {/* Animated Percentage Badge */}
                             <div className="flex items-baseline gap-0.5">
@@ -156,24 +156,24 @@ const Skills = () => {
     ]
 
     return (
-        <section id="skills" className="py-20 md:py-28 bg-transparent flex items-center justify-center overflow-x-clip">
-            <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
-                <div className="mb-14 md:mb-16 space-y-4">
+        <section id="skills" className="py-16 md:py-28 bg-transparent flex items-center justify-center overflow-x-clip">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full">
+                <div className="mb-10 sm:mb-14 md:mb-16 space-y-4">
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, amount: 0.15 }}
+                        viewport={{ once: true, amount: 'some' }}
                         className="flex items-center gap-4"
                     >
                         <div className="w-10 h-[1px] bg-neon-blue" />
-                        <span className="text-xs font-bold uppercase tracking-[0.28em] text-neon-blue">Tech Stack</span>
+                        <span className="text-xs font-bold uppercase tracking-[0.25em] text-neon-blue">Tech Stack</span>
                     </motion.div>
-                    <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.02] uppercase overflow-visible py-2">
+                    <h2 className="text-[clamp(1.85rem,7.8vw,4.5rem)] font-black text-white tracking-tight leading-[1.02] uppercase overflow-visible py-2">
                         TECHNICAL <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-purple via-neon-blue to-neon-purple italic pr-3">CAPABILITIES&nbsp;</span>
                     </h2>
                 </div>
 
-                <div className="flex flex-col gap-12 lg:gap-16 w-full">
+                <div className="flex flex-col gap-10 sm:gap-12 lg:gap-16 w-full">
                     {categories.map((cat, idx) => (
                         <CategorySection key={cat.title} {...cat} categoryIndex={idx} />
                     ))}

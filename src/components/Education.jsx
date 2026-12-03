@@ -32,17 +32,19 @@ const EducationCard = ({ item, index }) => {
     return (
         <div className={`flex flex-col md:flex-row w-full items-center ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} relative gap-12 md:gap-0`}>
             {/* Card Half */}
-            <div className="w-full md:w-1/2 flex justify-center md:px-8 lg:px-14 relative">
+            <div className="w-full md:w-1/2 min-w-0 flex justify-center md:px-8 lg:px-14 relative">
                 <motion.div
                     ref={cardRef}
-                    onMouseMove={handleMouseMove}
+                    onMouseMove={(e) => {
+                        if (window.innerWidth >= 1024) handleMouseMove(e)
+                    }}
                     onMouseEnter={() => setIsHovered(true)}
                     onMouseLeave={handleMouseLeave}
                     whileTap={{ scale: 0.98, rotateX: 0, rotateY: 0 }}
-                    initial={{ opacity: 0, x: isEven ? -60 : 60 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 'some' }}
+                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                     style={{
                         rotateX,
                         rotateY,
@@ -57,7 +59,7 @@ const EducationCard = ({ item, index }) => {
                         className="absolute -inset-4 bg-gradient-to-r from-neon-blue/30 to-neon-purple/30 blur-2xl rounded-[3rem] transition-opacity duration-1000"
                     />
 
-                    <div className="relative bg-[#ffffff03] backdrop-blur-md border border-white/10 rounded-[2rem] p-6 sm:p-8 shadow-2xl group-hover:border-neon-blue/40 transition-all duration-500 overflow-visible">
+                    <div className="relative bg-[#ffffff03] backdrop-blur-md border border-white/10 rounded-2xl sm:rounded-[2rem] p-5 sm:p-8 shadow-2xl group-hover:border-neon-blue/40 transition-all duration-500 overflow-visible">
                         {/* Internal Digital Particles */}
                         <div className="absolute inset-0 bg-[radial-gradient(circle_at_2px_2px,rgba(0,243,255,0.05)_1px,transparent_0)] bg-[size:16px_16px] pointer-events-none" />
 
@@ -165,18 +167,18 @@ const Education = () => {
     ]
 
     return (
-        <section id="education" ref={containerRef} className="py-20 md:py-28 bg-transparent relative flex items-center justify-center">
+        <section id="education" ref={containerRef} className="py-16 md:py-28 bg-transparent relative flex items-center justify-center">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full">
-                <div className="flex flex-col items-center mb-16 md:mb-20">
+                <div className="flex flex-col items-center mb-12 md:mb-16">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.95 }}
                         whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true, amount: 0.15 }}
-                        transition={{ duration: 0.7 }}
-                        className="text-center space-y-4"
+                        viewport={{ once: true, amount: 'some' }}
+                        transition={{ duration: 0.65 }}
+                        className="text-center space-y-3 sm:space-y-4"
                     >
-                        <span className="text-xs font-bold uppercase tracking-[0.28em] text-neon-blue animate-pulse">Lifetime Education</span>
-                        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.02] tracking-tight overflow-visible pb-2">
+                        <span className="text-xs font-bold uppercase tracking-[0.25em] text-neon-blue animate-pulse">Lifetime Education</span>
+                        <h2 className="text-[clamp(2rem,8.5vw,4.5rem)] font-black text-white leading-[1.02] tracking-tight overflow-visible pb-2">
                             ACADEMIC <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-purple italic animate-gradient-flow bg-[length:200%_auto] py-1 pr-3 inline-block">JOURNEY&nbsp;</span>
                         </h2>
                     </motion.div>
@@ -191,7 +193,7 @@ const Education = () => {
                         />
                     </div>
 
-                    <div className="space-y-12 md:space-y-16 relative">
+                    <div className="space-y-8 md:space-y-14 relative">
                         {education.map((item, index) => (
                             <EducationCard key={index} item={item} index={index} />
                         ))}
@@ -202,8 +204,8 @@ const Education = () => {
                 <motion.div
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    className="flex justify-center mt-16"
+                    viewport={{ once: true, amount: 'some' }}
+                    className="flex justify-center mt-12 md:mt-16"
                 >
                     <div className="relative group cursor-pointer">
                         <div className="p-6 rounded-full bg-black border border-white/10 shadow-[0_0_60px_rgba(0,243,255,0.15)] group-hover:border-neon-blue/50 transition-all duration-500">
