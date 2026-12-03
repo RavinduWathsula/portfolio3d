@@ -141,7 +141,7 @@ const ProjectCard = ({ project, index }) => {
                     rotateY,
                     transformStyle: 'preserve-3d',
                 }}
-                className="group relative h-full flex flex-col bg-[#ffffff03] backdrop-blur-md border border-white/10 rounded-[2rem] overflow-hidden hover:border-neon-blue/50 transition-all duration-500 cursor-pointer shadow-2xl focus:outline-none focus:ring-2 focus:ring-neon-blue/60"
+                className="group relative h-full flex flex-col bg-[#ffffff03] backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden hover:border-neon-blue/50 transition-all duration-500 cursor-pointer shadow-2xl focus:outline-none focus:ring-2 focus:ring-neon-blue/60"
             >
                 {/* Visual Preview Layer */}
                 <div className="relative aspect-video w-full overflow-hidden border-b border-white/5 shrink-0">
@@ -207,33 +207,33 @@ const ProjectCard = ({ project, index }) => {
                 </div>
 
                 <div
-                    className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5"
+                    className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5"
                     style={{ transform: 'translateZ(24px)' }}
                 >
-                    <div className="space-y-2.5">
-                        <div className="flex items-center gap-2 text-[10px] font-bold text-neon-blue/80 tracking-widest uppercase">
-                            <Code2 size={12} className="text-neon-blue" />
+                    <div className="space-y-1.5">
+                        <div className="flex items-center gap-1.5 text-[10px] font-bold text-neon-blue/80 tracking-widest uppercase">
+                            <Code2 size={11} className="text-neon-blue" />
                             <span>P-{100 + index}</span>
                         </div>
-                        <div className="flex justify-between items-start gap-3">
-                            <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight group-hover:text-neon-blue transition-colors break-words min-w-0">
+                        <div className="flex justify-between items-start gap-2.5">
+                            <h3 className="text-base sm:text-lg font-black text-white tracking-tight group-hover:text-neon-blue transition-colors break-words min-w-0">
                                 {project.title}
                             </h3>
                             <ArrowUpRight
                                 className="text-white/30 group-hover:text-neon-blue group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
-                                size={20}
+                                size={17}
                             />
                         </div>
-                        <p className="text-gray-400 text-sm font-normal leading-relaxed break-words min-w-0">
+                        <p className="text-gray-400 text-xs sm:text-[13px] font-normal leading-relaxed line-clamp-3 break-words min-w-0">
                             {project.description}
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-1.5">
                         {project.tags.map((tag) => (
                             <span
                                 key={tag}
-                                className="text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 bg-white/5 rounded-lg border border-white/10 text-gray-400 group-hover:text-neon-blue group-hover:border-neon-blue/25 transition-all"
+                                className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-white/5 rounded-md border border-white/10 text-gray-400 group-hover:text-neon-blue group-hover:border-neon-blue/25 transition-all"
                             >
                                 {tag}
                             </span>
@@ -281,7 +281,7 @@ const Projects = () => {
                 </div>
 
                 {/* Projects Grid (Main 4 + Expandable 3 Others) */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 w-full">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 max-w-4xl mx-auto w-full">
                     <AnimatePresence>
                         {visibleProjects.map((project, index) => (
                             <ProjectCard

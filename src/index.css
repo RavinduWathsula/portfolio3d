@@ -102,12 +102,12 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: #03040c;
+    background-color: #020309;
     overflow-x: clip;
   }
 
   body {
-    background-color: #03040c;
+    background-color: transparent;
     color: #ffffff;
     font-family: 'Inter', sans-serif;
     overflow-x: clip;

@@ -1,7 +1,20 @@
-import { motion } from 'framer-motion'
-import { Download, ArrowRight, Mail } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Download, ArrowRight, Mail, Sparkles } from 'lucide-react'
+
+const ROTATING_TITLES = ['SOFTWARE ENGINEER', 'FULL-STACK DEVELOPER', 'MOBILE APP DEVELOPER', 'SYSTEM UI/UX BUILDER'
+];
 
 const Hero = () => {
+    const [titleIndex, setTitleIndex] = useState(0)
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setTitleIndex((prev) => (prev + 1) % ROTATING_TITLES.length)
+        }, 2600)
+        return () => clearInterval(interval)
+    }, [])
+
     const buttonVariants = {
         rest: { scale: 1, y: 0 },
         hover: {
@@ -21,7 +34,7 @@ const Hero = () => {
             className="min-h-screen flex items-center justify-center pt-28 pb-16 md:pt-28 md:pb-20"
         >
             <div className="max-w-container px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-                {/* Left Side: Profile Picture */}
+                {/* Left Side: Profile Picture with Inside Caption */}
                 <motion.div
                     initial={{ opacity: 0, x: -40 }}
                     whileInView={{ opacity: 1, x: 0 }}
@@ -29,30 +42,40 @@ const Hero = () => {
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     className="lg:col-span-5 relative group flex justify-center lg:justify-end order-2 lg:order-1 min-w-0"
                 >
-                    <div className="relative w-52 h-52 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 xl:w-[340px] xl:h-[340px] max-w-[85vw]">
+                    <div className="relative w-60 h-64 sm:w-72 sm:h-76 md:w-80 md:h-84 lg:w-[330px] lg:h-[360px] xl:w-[360px] xl:h-[390px] max-w-[85vw]">
                         {/* Ambient Glow & Framing */}
-                        <div className="absolute inset-0 bg-neon-blue rounded-3xl blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-500" />
-                        <div className="absolute inset-0 border-2 border-neon-blue/30 rounded-3xl -rotate-6 group-hover:rotate-0 transition-transform duration-500" />
-                        <div className="absolute inset-0 border-2 border-white/10 rounded-3xl rotate-3 group-hover:rotate-0 transition-transform duration-500 delay-75" />
+                        <div className="absolute inset-0 bg-gradient-to-tr from-neon-blue/25 via-transparent to-neon-purple/25 rounded-3xl blur-2xl opacity-50 group-hover:opacity-80 transition-opacity duration-500" />
+                        <div className="absolute inset-0 border-2 border-neon-blue/30 rounded-3xl -rotate-3 group-hover:rotate-0 transition-transform duration-500" />
+                        <div className="absolute inset-0 border-2 border-white/10 rounded-3xl rotate-2 group-hover:rotate-0 transition-transform duration-500 delay-75" />
 
                         {/* Image Container */}
                         <div className="relative w-full h-full rounded-3xl overflow-hidden glass border border-white/20 shadow-2xl">
                             <img
-                                src="/profile01.jpg"
+                                src="/Gemini_Generated_Image_xcdyuhxcdyuhxcdy.png"
                                 alt="Ravindu Wathsula Profile"
-                                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
+                                className="w-full h-full object-cover transition-transform duration-700 scale-[1.02] group-hover:scale-105"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/60 via-transparent to-transparent pointer-events-none" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#040711] via-[#040711]/25 to-transparent pointer-events-none" />
+
+                            {/* Top-left subtle availability chip inside frame */}
+                            <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#060a14]/75 backdrop-blur-md border border-white/15 z-10">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse" />
+                                <span className="text-[10px] font-bold uppercase tracking-wider text-gray-200">
+                                    Available
+                                </span>
+                            </div>
+
+
                         </div>
 
                         {/* Academic Credential Badge */}
-                        <div className="absolute -bottom-4 -right-4 px-4 py-3 sm:px-5 sm:py-3.5 bg-[#070b14]/90 border border-white/15 rounded-2xl flex items-center justify-center backdrop-blur-xl shadow-[0_12px_30px_rgba(0,0,0,0.6)] z-20 group-hover:border-neon-blue/40 transition-colors">
+                        <div className="absolute -top-3.5 -right-3.5 px-3.5 py-2.5 bg-[#070b14]/90 border border-white/15 rounded-2xl flex items-center justify-center backdrop-blur-xl shadow-[0_12px_30px_rgba(0,0,0,0.6)] z-20 group-hover:border-neon-blue/40 transition-colors">
                             <div className="text-center">
-                                <p className="text-base sm:text-xl font-bold text-neon-blue tracking-tight leading-none">
+                                <p className="text-sm sm:text-base font-bold text-neon-blue tracking-tight leading-none">
                                     🎓 KDU
                                 </p>
-                                <p className="mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-gray-300">
-                                    Undergraduate
+                                <p className="mt-1 text-[9px] font-semibold uppercase tracking-widest text-gray-300">
+                                    CS Undergrad
                                 </p>
                             </div>
                         </div>
@@ -81,18 +104,36 @@ const Hero = () => {
                         </span>
                     </motion.div>
 
-                    {/* Headline */}
+                    {/* Headline with Rotating 3D Word Switch */}
                     <div className="mb-5">
                         <motion.h1
                             initial={{ opacity: 0, y: 24 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 0.15 }}
                             transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                            className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4rem] font-black tracking-tight leading-[1.02] text-white"
+                            className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4rem] font-black tracking-tight leading-[1.04] text-white"
                         >
                             THE FUTURE <br />
-                            <span className="inline-block pr-3 sm:pr-4 pb-1 text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-purple italic animate-gradient-flow bg-[length:200%_auto] drop-shadow-[0_0_24px_rgba(0,243,255,0.28)]">
-                                ENGINEERING
+                            <span
+                                className="inline-block relative overflow-hidden align-bottom min-h-[1.18em]"
+                                style={{ perspective: '900px' }}
+                            >
+                                <AnimatePresence mode="wait">
+                                    <motion.span
+                                        key={ROTATING_TITLES[titleIndex]}
+                                        initial={{ opacity: 0, y: 24, rotateX: -65 }}
+                                        animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                                        exit={{ opacity: 0, y: -24, rotateX: 65 }}
+                                        transition={{
+                                            duration: 0.45,
+                                            ease: [0.16, 1, 0.3, 1],
+                                        }}
+                                        className="inline-block pr-3 sm:pr-4 pb-1 text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-purple italic animate-gradient-flow bg-[length:200%_auto] drop-shadow-[0_0_24px_rgba(0,243,255,0.28)]"
+                                        style={{ transformOrigin: '50% 50%' }}
+                                    >
+                                        {ROTATING_TITLES[titleIndex]}
+                                    </motion.span>
+                                </AnimatePresence>
                             </span>
                         </motion.h1>
                     </div>
@@ -109,7 +150,7 @@ const Hero = () => {
                         <span className="text-white font-semibold border-b border-neon-blue/40 pb-0.5">
                             high-end digital experiences
                         </span>
-                        . Merging industrial precision with creative soul to build the future of the web.
+                        . Merging clean architecture, AI intelligence, and creative 3D web design to build products that stand out.
                     </motion.p>
 
                     {/* Action Buttons */}

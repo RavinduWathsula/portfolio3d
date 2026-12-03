@@ -1,6 +1,6 @@
 import { useRef, useMemo, useEffect } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { PointMaterial, PerspectiveCamera } from '@react-three/drei'
+import { PerspectiveCamera } from '@react-three/drei'
 import { useScroll, useTransform } from 'framer-motion'
 import * as THREE from 'three'
 
@@ -15,6 +15,29 @@ function createRng(seed) {
     }
 }
 
+let sharedCircleTexture = null
+
+function getCircleTexture() {
+    if (sharedCircleTexture) return sharedCircleTexture
+    const size = 64
+    const canvas = document.createElement('canvas')
+    canvas.width = size
+    canvas.height = size
+    const ctx = canvas.getContext('2d')
+    const center = size / 2
+    const gradient = ctx.createRadialGradient(center, center, 0, center, center, center)
+    gradient.addColorStop(0, 'rgba(255, 255, 255, 1)')
+    gradient.addColorStop(0.35, 'rgba(255, 255, 255, 0.95)')
+    gradient.addColorStop(0.7, 'rgba(255, 255, 255, 0.35)')
+    gradient.addColorStop(1, 'rgba(255, 255, 255, 0)')
+    ctx.fillStyle = gradient
+    ctx.fillRect(0, 0, size, size)
+    const texture = new THREE.CanvasTexture(canvas)
+    texture.needsUpdate = true
+    sharedCircleTexture = texture
+    return texture
+}
+
 const ACCENT_PALETTE = [
     new THREE.Color('#00f3ff'), // Electric Cyan
     new THREE.Color('#3b82f6'), // Cobalt Blue
@@ -23,10 +46,10 @@ const ACCENT_PALETTE = [
     new THREE.Color('#34d399'), // Emerald Accent
 ]
 
-function DeepStarField({ mouseRef }) {
+function DeepStarField({ mouseRef, dotTexture }) {
     const tiltRef = useRef()
     const spinRef = useRef()
-    const count = 3600
+    const count = 2800
 
     const positions = useMemo(() => {
         const rand = createRng(101)
@@ -36,10 +59,10 @@ function DeepStarField({ mouseRef }) {
             const v = rand()
             const theta = u * 2 * Math.PI
             const phi = Math.acos(2 * v - 1)
-            const r = 1.2 + Math.cbrt(rand()) * 2.2
+            const r = 1.6 + Math.cbrt(rand()) * 2.8
             arr[i * 3] = r * Math.sin(phi) * Math.cos(theta)
             arr[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta)
-            arr[i * 3 + 2] = r * Math.cos(phi) - 1.0
+            arr[i * 3 + 2] = r * Math.cos(phi) - 1.2
         }
         return arr
     }, [])
@@ -51,8 +74,8 @@ function DeepStarField({ mouseRef }) {
             spinRef.current.rotation.x += dt * 0.012
         }
         if (tiltRef.current) {
-            const targetX = (mouseRef.current.y || 0) * 0.08
-            const targetY = (mouseRef.current.x || 0) * 0.08
+            const targetX = (mouseRef.current.y || 0) * 0.09
+            const targetY = (mouseRef.current.x || 0) * 0.09
             tiltRef.current.rotation.x = THREE.MathUtils.lerp(tiltRef.current.rotation.x, targetX, 0.04)
             tiltRef.current.rotation.y = THREE.MathUtils.lerp(tiltRef.current.rotation.y, targetY, 0.04)
         }
@@ -65,13 +88,15 @@ function DeepStarField({ mouseRef }) {
                     <bufferGeometry>
                         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
                     </bufferGeometry>
-                    <PointMaterial
+                    <pointsMaterial
+                        map={dotTexture}
                         transparent
                         color="#ffffff"
-                        size={0.0085}
+                        size={0.024}
                         sizeAttenuation={true}
                         depthWrite={false}
-                        opacity={0.82}
+                        alphaTest={0.01}
+                        opacity={0.85}
                     />
                 </points>
             </group>
@@ -79,70 +104,78 @@ function DeepStarField({ mouseRef }) {
     )
 }
 
-function MovingWhiteDots() {
+function MovingWhiteDots({ dotTexture }) {
     const geomRef = useRef()
-    const count = 1600
+    const groupRef = useRef()
+    const count = 2200
 
-    const { positions, speeds, phases } = useMemo(() => {
+    const { positions, speeds, drifts } = useMemo(() => {
         const rand = createRng(2026)
         const pos = new Float32Array(count * 3)
         const spd = new Float32Array(count)
-        const phs = new Float32Array(count)
+        const drf = new Float32Array(count)
 
         for (let i = 0; i < count; i++) {
-            pos[i * 3] = (rand() - 0.5) * 6.4
-            pos[i * 3 + 1] = (rand() - 0.5) * 4.4
-            pos[i * 3 + 2] = (rand() - 0.5) * 2.6 - 0.6
-            spd[i] = 0.08 + rand() * 0.16
-            phs[i] = rand() * Math.PI * 2
+            pos[i * 3] = (rand() - 0.5) * 8.4
+            pos[i * 3 + 1] = (rand() - 0.5) * 5.6
+            pos[i * 3 + 2] = rand() * 6.3 - 5.5 // -5.5 to +0.8
+            spd[i] = 0.28 + rand() * 0.52
+            drf[i] = (rand() - 0.5) * 0.08
         }
-        return { positions: pos, speeds: spd, phases: phs }
+        return { positions: pos, speeds: spd, drifts: drf }
     }, [])
 
-    useFrame((state, delta) => {
+    useFrame((_, delta) => {
         if (!geomRef.current) return
         const dt = Math.min(delta, 0.05)
-        const t = state.clock.elapsedTime
         const attr = geomRef.current.attributes.position
         const arr = attr.array
 
+        if (groupRef.current) {
+            groupRef.current.rotation.z += dt * 0.018
+        }
+
         for (let i = 0; i < count; i++) {
             const idx = i * 3
-            const speed = speeds[i]
-            const phase = phases[i]
+            arr[idx] += drifts[i] * dt
+            arr[idx + 1] += drifts[i] * 0.5 * dt
+            arr[idx + 2] += speeds[i] * dt
 
-            // Smooth upward & diagonal drift with subtle organic sway
-            arr[idx] += (speed * 0.38 + Math.sin(t * 0.5 + phase) * 0.03) * dt
-            arr[idx + 1] += speed * dt
-
-            if (arr[idx] > 3.2) arr[idx] = -3.2
-            if (arr[idx] < -3.2) arr[idx] = 3.2
-            if (arr[idx + 1] > 2.2) arr[idx + 1] = -2.2
+            if (arr[idx + 2] > 0.8) {
+                arr[idx + 2] = -5.5
+            }
+            if (arr[idx] > 4.2) arr[idx] = -4.2
+            if (arr[idx] < -4.2) arr[idx] = 4.2
+            if (arr[idx + 1] > 2.8) arr[idx + 1] = -2.8
+            if (arr[idx + 1] < -2.8) arr[idx + 1] = 2.8
         }
         attr.needsUpdate = true
     })
 
     return (
-        <points frustumCulled={false}>
-            <bufferGeometry ref={geomRef}>
-                <bufferAttribute attach="attributes-position" args={[positions, 3]} />
-            </bufferGeometry>
-            <PointMaterial
-                transparent
-                color="#ffffff"
-                size={0.011}
-                sizeAttenuation={true}
-                depthWrite={false}
-                opacity={0.92}
-                blending={THREE.AdditiveBlending}
-            />
-        </points>
+        <group ref={groupRef}>
+            <points frustumCulled={false}>
+                <bufferGeometry ref={geomRef}>
+                    <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+                </bufferGeometry>
+                <pointsMaterial
+                    map={dotTexture}
+                    transparent
+                    color="#ffffff"
+                    size={0.026}
+                    sizeAttenuation={true}
+                    depthWrite={false}
+                    alphaTest={0.01}
+                    opacity={0.95}
+                />
+            </points>
+        </group>
     )
 }
 
-function ColorfulSparkles() {
+function ColorfulSparkles({ dotTexture }) {
     const geomRef = useRef()
-    const count = 900
+    const count = 750
 
     const { positions, colors, speeds } = useMemo(() => {
         const rand = createRng(777)
@@ -151,16 +184,16 @@ function ColorfulSparkles() {
         const spd = new Float32Array(count)
 
         for (let i = 0; i < count; i++) {
-            pos[i * 3] = (rand() - 0.5) * 6.0
-            pos[i * 3 + 1] = (rand() - 0.5) * 4.2
-            pos[i * 3 + 2] = (rand() - 0.5) * 2.4 - 0.7
+            pos[i * 3] = (rand() - 0.5) * 6.8
+            pos[i * 3 + 1] = (rand() - 0.5) * 4.6
+            pos[i * 3 + 2] = rand() * 5.0 - 3.6
 
             const c = ACCENT_PALETTE[Math.floor(rand() * ACCENT_PALETTE.length)]
             col[i * 3] = c.r
             col[i * 3 + 1] = c.g
             col[i * 3 + 2] = c.b
 
-            spd[i] = 0.05 + rand() * 0.1
+            spd[i] = 0.16 + rand() * 0.28
         }
         return { positions: pos, colors: col, speeds: spd }
     }, [])
@@ -173,11 +206,10 @@ function ColorfulSparkles() {
 
         for (let i = 0; i < count; i++) {
             const idx = i * 3
-            arr[idx] -= speeds[i] * 0.25 * dt
-            arr[idx + 1] += speeds[i] * 0.7 * dt
-
-            if (arr[idx] < -3.0) arr[idx] = 3.0
-            if (arr[idx + 1] > 2.1) arr[idx + 1] = -2.1
+            arr[idx + 2] += speeds[i] * dt
+            if (arr[idx + 2] > 1.4) {
+                arr[idx + 2] = -3.6
+            }
         }
         attr.needsUpdate = true
     })
@@ -188,27 +220,28 @@ function ColorfulSparkles() {
                 <bufferAttribute attach="attributes-position" args={[positions, 3]} />
                 <bufferAttribute attach="attributes-color" args={[colors, 3]} />
             </bufferGeometry>
-            <PointMaterial
+            <pointsMaterial
+                map={dotTexture}
                 transparent
                 vertexColors
-                size={0.0095}
+                size={0.028}
                 sizeAttenuation={true}
                 depthWrite={false}
+                alphaTest={0.01}
                 opacity={0.78}
-                blending={THREE.AdditiveBlending}
             />
         </points>
     )
 }
 
-function AuroraWave() {
+function AuroraWave({ dotTexture }) {
     const geomRef = useRef()
     const groupRef = useRef()
     const { scrollYProgress } = useScroll()
     const waveTilt = useTransform(scrollYProgress, [0, 1], [-0.42, -0.22])
 
-    const cols = 68
-    const rows = 26
+    const cols = 60
+    const rows = 22
     const count = cols * rows
 
     const { positions, colors } = useMemo(() => {
@@ -225,7 +258,6 @@ function AuroraWave() {
             const u = ix / (cols - 1)
             const x = (u - 0.5) * 6.8
 
-            // Smooth multi-stop gradient across the ribbon
             if (u < 0.33) {
                 tmp.lerpColors(c1, c2, u / 0.33)
             } else if (u < 0.66) {
@@ -253,7 +285,7 @@ function AuroraWave() {
 
     useFrame((state) => {
         if (!geomRef.current || !groupRef.current) return
-        const t = state.clock.elapsedTime * 0.75
+        const t = state.clock.elapsedTime * 0.7
         const attr = geomRef.current.attributes.position
         const arr = attr.array
 
@@ -263,8 +295,8 @@ function AuroraWave() {
             for (let iz = 0; iz < rows; iz++) {
                 const z = arr[ptr * 3 + 2]
                 arr[ptr * 3 + 1] =
-                    Math.sin(x * 0.9 + t) * 0.16 +
-                    Math.cos(z * 1.3 + t * 0.8) * 0.12
+                    Math.sin(x * 0.9 + t) * 0.14 +
+                    Math.cos(z * 1.3 + t * 0.8) * 0.1
                 ptr++
             }
         }
@@ -273,20 +305,21 @@ function AuroraWave() {
     })
 
     return (
-        <group ref={groupRef} position={[0, -0.78, -1.25]} rotation={[-0.42, 0.08, 0]}>
+        <group ref={groupRef} position={[0, -0.92, -1.45]} rotation={[-0.42, 0.08, 0]}>
             <points frustumCulled={false}>
                 <bufferGeometry ref={geomRef}>
                     <bufferAttribute attach="attributes-position" args={[positions, 3]} />
                     <bufferAttribute attach="attributes-color" args={[colors, 3]} />
                 </bufferGeometry>
-                <PointMaterial
+                <pointsMaterial
+                    map={dotTexture}
                     transparent
                     vertexColors
-                    size={0.01}
+                    size={0.02}
                     sizeAttenuation={true}
                     depthWrite={false}
-                    opacity={0.48}
-                    blending={THREE.AdditiveBlending}
+                    alphaTest={0.01}
+                    opacity={0.34}
                 />
             </points>
         </group>
@@ -310,16 +343,31 @@ function OrbitalAccents() {
     })
 
     return (
-        <group position={[0, 0.1, -2.4]}>
+        <group position={[0, 0.1, -2.6]}>
             <mesh ref={outerRef} rotation={[1.1, 0.3, 0]}>
-                <torusGeometry args={[2.1, 0.0035, 8, 120]} />
-                <meshBasicMaterial color="#00f3ff" transparent opacity={0.14} />
+                <torusGeometry args={[2.1, 0.003, 8, 120]} />
+                <meshBasicMaterial color="#00f3ff" transparent opacity={0.11} />
             </mesh>
             <mesh ref={innerRef} rotation={[0.7, -0.5, 0.4]}>
-                <torusGeometry args={[1.55, 0.003, 8, 100]} />
-                <meshBasicMaterial color="#bc13fe" transparent opacity={0.14} />
+                <torusGeometry args={[1.55, 0.0028, 8, 100]} />
+                <meshBasicMaterial color="#bc13fe" transparent opacity={0.11} />
             </mesh>
         </group>
+    )
+}
+
+function Scene({ mouseRef }) {
+    const dotTexture = useMemo(() => getCircleTexture(), [])
+
+    return (
+        <>
+            <PerspectiveCamera makeDefault position={[0, 0, 2.5]} fov={65} />
+            <DeepStarField mouseRef={mouseRef} dotTexture={dotTexture} />
+            <MovingWhiteDots dotTexture={dotTexture} />
+            <ColorfulSparkles dotTexture={dotTexture} />
+            <AuroraWave dotTexture={dotTexture} />
+            <OrbitalAccents />
+        </>
     )
 }
 
@@ -336,60 +384,40 @@ const Background3D = () => {
     }, [])
 
     return (
-        <div className="fixed inset-0 -z-10 bg-[#03040c] overflow-hidden pointer-events-none">
-            {/* Multi-Layered Colorful Aurora Ambient Glow (Pure CSS Gradients, Zero Blur Cost) */}
+        <div className="fixed inset-0 z-0 bg-[#020309] overflow-hidden pointer-events-none">
+            {/* Subtle Multi-Color Aurora Ambient Glow */}
             <div
-                className="absolute -top-[25%] -left-[15%] w-[75vw] h-[75vw] max-w-[1000px] max-h-[1000px] rounded-full pointer-events-none animate-aurora-1"
+                className="absolute -top-[25%] -left-[15%] w-[70vw] h-[70vw] max-w-[950px] max-h-[950px] rounded-full pointer-events-none animate-aurora-1"
                 style={{
                     background:
-                        'radial-gradient(circle, rgba(0,243,255,0.16) 0%, rgba(56,189,248,0.08) 38%, transparent 70%)',
+                        'radial-gradient(circle, rgba(0,243,255,0.12) 0%, rgba(56,189,248,0.05) 38%, transparent 70%)',
                 }}
             />
             <div
-                className="absolute -top-[10%] -right-[15%] w-[70vw] h-[70vw] max-w-[950px] max-h-[950px] rounded-full pointer-events-none animate-aurora-2"
+                className="absolute -top-[10%] -right-[15%] w-[65vw] h-[65vw] max-w-[900px] max-h-[900px] rounded-full pointer-events-none animate-aurora-2"
                 style={{
                     background:
-                        'radial-gradient(circle, rgba(188,19,254,0.18) 0%, rgba(139,92,246,0.08) 40%, transparent 70%)',
+                        'radial-gradient(circle, rgba(188,19,254,0.13) 0%, rgba(139,92,246,0.05) 40%, transparent 70%)',
                 }}
             />
             <div
-                className="absolute -bottom-[25%] left-[15%] w-[80vw] h-[80vw] max-w-[1100px] max-h-[1100px] rounded-full pointer-events-none animate-aurora-3"
+                className="absolute -bottom-[25%] left-[15%] w-[75vw] h-[75vw] max-w-[1000px] max-h-[1000px] rounded-full pointer-events-none animate-aurora-3"
                 style={{
                     background:
-                        'radial-gradient(circle, rgba(99,102,241,0.16) 0%, rgba(236,72,153,0.09) 38%, transparent 72%)',
-                }}
-            />
-            <div
-                className="absolute top-[35%] left-[40%] w-[55vw] h-[55vw] max-w-[750px] max-h-[750px] rounded-full pointer-events-none opacity-80 animate-aurora-2"
-                style={{
-                    background:
-                        'radial-gradient(circle, rgba(16,185,129,0.08) 0%, rgba(0,243,255,0.04) 45%, transparent 72%)',
+                        'radial-gradient(circle, rgba(99,102,241,0.11) 0%, rgba(236,72,153,0.06) 38%, transparent 72%)',
                 }}
             />
 
-            {/* 3D Canvas: Moving White Dots, Colorful Sparkles, Aurora Particle Wave & Orbital Accents */}
-            <Canvas
-                dpr={[1, 1.5]}
-                gl={{ antialias: false, powerPreference: 'high-performance', alpha: true }}
-                style={{ pointerEvents: 'none', background: 'transparent' }}
-            >
-                <PerspectiveCamera makeDefault position={[0, 0, 2.3]} fov={65} />
-
-                <DeepStarField mouseRef={mouseRef} />
-                <MovingWhiteDots />
-                <ColorfulSparkles />
-                <AuroraWave />
-                <OrbitalAccents />
-            </Canvas>
-
-            {/* Subtle Edge Vignette for Text Legibility */}
-            <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                    background:
-                        'radial-gradient(circle at 50% 50%, transparent 45%, rgba(3,4,12,0.55) 100%)',
-                }}
-            />
+            {/* Full-Viewport 3D Canvas */}
+            <div className="absolute inset-0 w-full h-full">
+                <Canvas
+                    dpr={[1, 1.5]}
+                    gl={{ antialias: false, powerPreference: 'high-performance', alpha: true }}
+                    style={{ width: '100%', height: '100%', pointerEvents: 'none', background: 'transparent' }}
+                >
+                    <Scene mouseRef={mouseRef} />
+                </Canvas>
+            </div>
         </div>
     )
 }
