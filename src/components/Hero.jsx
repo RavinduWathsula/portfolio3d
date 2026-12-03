@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Download, ArrowRight, Mail, Sparkles } from 'lucide-react'
 
-const ROTATING_TITLES = ['SOFTWARE ENGINEER', 'FULL-STACK DEVELOPER', 'MOBILE APP DEVELOPER', 'SYSTEM UI/UX BUILDER'
+const ROTATING_TITLES = ['SOFTWARE ENGINEER', 'FULL-STACK DEVELOPER', 'MOBILE APP DEVELOPER', 'SYSTEM UI/UX BUILDER                                      '
 ];
 
 const Hero = () => {

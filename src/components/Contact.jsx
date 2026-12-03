@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import { FiMail, FiMapPin, FiLinkedin, FiGithub, FiSend, FiArrowRight } from 'react-icons/fi';
-import { CheckCircle, AlertTriangle, MessageCircle, User, AtSign } from 'lucide-react';
+import { CheckCircle, AlertTriangle, MessageCircle, User, AtSign, Phone } from 'lucide-react';
 
 /* ─── Animated Gradient Blob ─── */
 const GradientBlob = ({ delay, position }) => (
@@ -28,13 +28,13 @@ const GradientBlob = ({ delay, position }) => (
 );
 
 /* ─── Modern Input Field ─── */
-const ModernInput = ({ label, type = 'text', placeholder, value, onChange, icon: Icon, id }) => {
+const ModernInput = ({ label, type = 'text', placeholder, value, onChange, icon: Icon, id, required = false }) => {
     const [isFocused, setIsFocused] = useState(false);
 
     return (
         <div className="relative">
             <label htmlFor={id} className="block text-xs font-black text-gray-400 uppercase tracking-[0.2em] mb-3 transition-colors">
-                {label}
+                {label}{required && <span className="text-neon-blue ml-1">*</span>}
             </label>
             <motion.div
                 className="relative"
@@ -48,6 +48,7 @@ const ModernInput = ({ label, type = 'text', placeholder, value, onChange, icon:
                         <textarea
                             id={id}
                             rows="5"
+                            required={required}
                             placeholder={placeholder}
                             value={value}
                             onChange={onChange}
@@ -59,6 +60,7 @@ const ModernInput = ({ label, type = 'text', placeholder, value, onChange, icon:
                         <input
                             id={id}
                             type={type}
+                            required={required}
                             placeholder={placeholder}
                             value={value}
                             onChange={onChange}
@@ -108,44 +110,81 @@ const InfoCard = ({ icon: IconComponent, title, value, href, index }) => {
     );
 };
 
+/* ═════════════════ EMAILJS CONFIGURATION ═════════════════ */
+// Update these 3 IDs from https://dashboard.emailjs.com/admin (or set VITE_EMAILJS_* in .env)
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_eswgcme';
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_mk6mvgd';
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'Az3yrEgNFXaAUP61h';
+const PERSONAL_EMAIL = 'rvwathsula@gmail.com';
+
 /* ═════════════════ MAIN CONTACT COMPONENT ═════════════════ */
 const Contact = () => {
-    const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+    const [formData, setFormData] = useState({ name: '', phone: '', email: '', message: '' });
     const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+    const [errorDetail, setErrorDetail] = useState('');
 
     const handleChange = (field) => (e) => {
         setFormData(prev => ({ ...prev, [field]: e.target.value }));
     };
 
+    const buildFormattedMessage = () => [
+        `Customer Name: ${formData.name.trim()}`,
+        `Phone Number: ${formData.phone.trim()}`,
+        `Email: ${formData.email.trim() || 'Not provided'}`,
+        '',
+        'Message:',
+        formData.message.trim(),
+    ].join('\n');
+
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (!formData.name.trim() || !formData.phone.trim() || !formData.message.trim()) {
+            return;
+        }
         setStatus('sending');
+        setErrorDetail('');
 
-        emailjs.send(
-            'service_j08oycm',
-            'template_09kegoc',
-            {
-                from_name: formData.name,
-                to_name: 'Ravindu Wathsula',
-                from_email: formData.email,
-                to_email: 'rvwathsula@gmail.com',
-                message: formData.message,
-            },
-            'Az3yrEgNFXaAUP61h'
-        ).then(() => {
+        const formattedMessage = buildFormattedMessage();
+
+        try {
+            await emailjs.send(
+                EMAILJS_SERVICE_ID,
+                EMAILJS_TEMPLATE_ID,
+                {
+                    name: formData.name.trim(),
+                    from_name: formData.name.trim(),
+                    to_name: 'Ravindu Wathsula',
+                    from_phone: formData.phone.trim(),
+                    phone: formData.phone.trim(),
+                    email: formData.email.trim() || PERSONAL_EMAIL,
+                    from_email: formData.email.trim() || PERSONAL_EMAIL,
+                    reply_to: formData.email.trim() || PERSONAL_EMAIL,
+                    to_email: PERSONAL_EMAIL,
+                    title: `Portfolio Inquiry from ${formData.name.trim()}`,
+                    message: formattedMessage,
+                },
+                { publicKey: EMAILJS_PUBLIC_KEY }
+            );
+
             setStatus('sent');
             setTimeout(() => {
                 setStatus('idle');
-                setFormData({ name: '', email: '', message: '' });
-            }, 3000);
-        }, (error) => {
-            console.log('EMAILJS ERROR:', error);
+                setFormData({ name: '', phone: '', email: '', message: '' });
+            }, 3500);
+        } catch (error) {
+            console.error('EMAILJS ERROR:', error);
+            const reason = error?.text || error?.message || 'Could not deliver via EmailJS.';
+            setErrorDetail(reason);
             setStatus('error');
             setTimeout(() => {
                 setStatus('idle');
-            }, 5000);
-        });
+            }, 7000);
+        }
     };
+
+    const mailtoFallbackHref = `mailto:${PERSONAL_EMAIL}?subject=${encodeURIComponent(
+        `Portfolio Contact from ${formData.name.trim() || 'Client'}`
+    )}&body=${encodeURIComponent(buildFormattedMessage())}`;
 
     const contactCards = [
         { icon: FiMail, title: 'Email', value: 'rvwathsula@gmail.com', href: 'mailto:rvwathsula@gmail.com' },
@@ -235,7 +274,7 @@ const Contact = () => {
                     >
                         <div className="group relative p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-[2.5rem] border border-white/10 bg-[#ffffff02] backdrop-blur-md shadow-2xl transition-all duration-500">
                             <motion.div 
-                                className="absolute -inset-px rounded-[2.5rem] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                                className="pointer-events-none absolute -inset-px rounded-2xl sm:rounded-[2.5rem] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                                 style={{
                                     border: '2px solid transparent',
                                     backgroundImage: 'linear-gradient(to right, #3b82f6, #8b5cf6, #3b82f6)',
@@ -255,19 +294,29 @@ const Contact = () => {
                                         value={formData.name}
                                         onChange={handleChange('name')}
                                         icon={User}
+                                        required
                                     />
                                     <ModernInput
-                                        id="contact-email"
-                                        label="Email Address"
-                                        type="email"
-                                        placeholder="john@example.com"
-                                        value={formData.email}
-                                        onChange={handleChange('email')}
-                                        icon={AtSign}
+                                        id="contact-phone"
+                                        label="Phone Number"
+                                        type="tel"
+                                        placeholder="+94 77 123 4567"
+                                        value={formData.phone}
+                                        onChange={handleChange('phone')}
+                                        icon={Phone}
+                                        required
                                     />
                                 </div>
 
-
+                                <ModernInput
+                                    id="contact-email"
+                                    label="Email Address (Optional)"
+                                    type="email"
+                                    placeholder="john@example.com"
+                                    value={formData.email}
+                                    onChange={handleChange('email')}
+                                    icon={AtSign}
+                                />
 
                                 <ModernInput
                                     id="contact-message"
@@ -276,6 +325,7 @@ const Contact = () => {
                                     placeholder="Tell me about your project or idea..."
                                     value={formData.message}
                                     onChange={handleChange('message')}
+                                    required
                                 />
 
                                 {/* Submit Button */}
@@ -284,7 +334,7 @@ const Contact = () => {
                                     disabled={status === 'sending' || status === 'sent'}
                                     whileHover={{ scale: 1.02 }}
                                     whileTap={{ scale: 0.98 }}
-                                    className="group relative w-full py-5 rounded-xl overflow-hidden font-black text-sm uppercase tracking-[0.3em] transition-all duration-500 disabled:cursor-not-allowed disabled:opacity-70"
+                                    className="group relative w-full py-5 rounded-xl overflow-hidden font-black text-sm uppercase tracking-[0.3em] transition-all duration-500 disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
                                 >
                                     {/* Button background */}
                                     <div className={`absolute inset-0 transition-colors duration-300 ${status === 'error' ? 'bg-red-500' : 'bg-neon-blue'}`} />
@@ -356,6 +406,27 @@ const Contact = () => {
                                 <p className="text-xs text-gray-500 dark:text-gray-400 text-center">
                                     I'll respond within 24 hours. Let's create something incredible.
                                 </p>
+
+                                {status === 'sent' && (
+                                    <p className="text-xs text-emerald-400 text-center font-semibold">
+                                        Your message was sent directly to {PERSONAL_EMAIL}.
+                                    </p>
+                                )}
+
+                                {status === 'error' && (
+                                    <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-200 space-y-2 text-center">
+                                        <p className="font-semibold">
+                                            Email delivery error: {errorDetail}
+                                        </p>
+                                        <a
+                                            href={mailtoFallbackHref}
+                                            className="inline-flex items-center gap-1.5 text-neon-blue hover:underline font-bold"
+                                        >
+                                            <FiMail size={13} />
+                                            <span>Send directly via your email app instead</span>
+                                        </a>
+                                    </div>
+                                )}
                             </form>
                         </div>
                     </motion.div>
