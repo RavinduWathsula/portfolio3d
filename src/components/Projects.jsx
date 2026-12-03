@@ -8,14 +8,18 @@ import {
     Calendar as CalendarIcon,
     ChevronDown,
     ChevronUp,
+    Terminal,
 } from 'lucide-react'
 import { GitHubCalendar } from 'react-github-calendar'
 import { Tooltip } from 'react-tooltip'
 import 'react-tooltip/dist/react-tooltip.css'
 
+const GITHUB_USERNAME = 'RavinduWathsula'
+
 const PROJECTS = [
     {
         title: 'NexaPOS System',
+        repoName: 'NexaPOS-System',
         description:
             'Enterprise-grade POS and retail business management system engineered for mobile phone and electronics stores, featuring RBAC, inventory tracking, and real-time billing.',
         tags: ['React', 'Node.js', 'Express', 'Prisma', 'MySQL'],
@@ -24,6 +28,7 @@ const PROJECTS = [
     },
     {
         title: 'ShopMate AI App',
+        repoName: 'ShopMate-App',
         description:
             'Next-generation smart grocery shopping mobile app powered by an AI YOLO object-detection camera scanner that recognizes real-world items and adds them directly to your cart.',
         tags: ['Flutter', 'Dart', 'FastAPI', 'YOLOv8', 'Python'],
@@ -32,14 +37,16 @@ const PROJECTS = [
     },
     {
         title: 'Online Vehicle Rental System',
+        repoName: 'Vehicle-Rental-',
         description:
             'Comprehensive web application for managing vehicle rentals with 3D interactive previews, real-time availability tracking, user dashboards, and smooth animations.',
         tags: ['React', 'TypeScript', 'Three.js', 'Framer Motion'],
-        image: '/assets/projects/vehicle_rental.png',
+        image: '/assets/projects/vehicle_rental.jpg',
         githubUrl: 'https://github.com/RavinduWathsula/Vehicle-Rental-',
     },
     {
         title: 'Smart Hospital Channeling',
+        repoName: 'hospital-doctor-channeling-system',
         description:
             'Full-stack hospital doctor channeling and appointment management system featuring JWT authentication, doctor scheduling, patient queues, and RESTful APIs.',
         tags: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MySQL'],
@@ -48,7 +55,17 @@ const PROJECTS = [
             'https://github.com/RavinduWathsula/hospital-doctor-channeling-system',
     },
     {
+        title: 'Hostel Management System',
+        repoName: 'Hostel-Management-System',
+        description:
+            'Full-stack hostel and student accommodation platform with room allocation, fee tracking, Express REST APIs, database integration, and a responsive Tailwind UI.',
+        tags: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express'],
+        image: '/assets/projects/hostel_management.jpg',
+        githubUrl: 'https://github.com/RavinduWathsula/Hostel-Management-System',
+    },
+    {
         title: 'NeoCart Online Store',
+        repoName: 'onlinestore',
         description:
             'Modern full-stack e-commerce storefront featuring a glassmorphism React UI, dynamic product catalog, cart management, and PHP REST API connected to MySQL.',
         tags: ['React', 'Vite', 'Tailwind CSS', 'PHP', 'MySQL'],
@@ -56,29 +73,14 @@ const PROJECTS = [
         githubUrl: 'https://github.com/RavinduWathsula/onlinestore',
     },
     {
-        title: 'Smart Shopping Cart',
-        description:
-            'An intelligent e-commerce solution developed as a group project. Features real-time cart management, secure checkout, and dynamic inventory synchronization.',
-        tags: ['React', 'Node.js', 'MongoDB', 'Express'],
-        image: '/assets/projects/shopping_cart.png',
-        githubUrl: 'https://github.com/RavinduWathsula/onlinestore',
-    },
-    {
         title: 'Interactive 3D Portfolio',
+        repoName: 'portfolio3d',
         description:
             'High-performance immersive personal portfolio featuring 3D elements, smooth scroll animations, and a cyber-neon design system.',
         tags: ['React', 'Three.js', 'Vite', 'Framer Motion'],
         video: '/assets/projects/Screen Recording 2026-03-06 230704.mp4',
         githubUrl: 'https://github.com/RavinduWathsula/portfolio3d',
         demoUrl: 'https://portfolio3d-ecru-rho.vercel.app',
-    },
-    {
-        title: 'Vehicle Parts Finder [Ongoing]',
-        description:
-            'An ongoing project developing a specialized search engine and marketplace for locating, comparing, and procuring specific automotive components globally.',
-        tags: ['Next.js', 'PostgreSQL', 'Prisma', 'Tailwind'],
-        image: '/assets/projects/vehicle_parts.png',
-        githubUrl: 'https://github.com/RavinduWathsula?tab=repositories',
     },
 ]
 
@@ -94,8 +96,8 @@ const ProjectCard = ({ project, index }) => {
         const y = e.clientY - rect.top
         const centerX = rect.width / 2
         const centerY = rect.height / 2
-        setRotateX((y - centerY) / 20)
-        setRotateY(-(x - centerX) / 20)
+        setRotateX((y - centerY) / 22)
+        setRotateY(-(x - centerX) / 22)
     }
 
     const handleMouseLeave = () => {
@@ -118,11 +120,11 @@ const ProjectCard = ({ project, index }) => {
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            viewport={{ once: true, amount: 0.12 }}
-            transition={{ duration: 0.55, delay: (index % 4) * 0.06 }}
+            exit={{ opacity: 0, y: 16 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.5, delay: (index % 4) * 0.05 }}
             className="perspective-1000"
         >
             <motion.div
@@ -139,24 +141,15 @@ const ProjectCard = ({ project, index }) => {
                     rotateY,
                     transformStyle: 'preserve-3d',
                 }}
-                className="group relative h-full flex flex-col bg-[#ffffff03] backdrop-blur-md border border-white/10 rounded-[2.25rem] overflow-hidden hover:border-neon-blue/50 transition-all duration-500 cursor-pointer shadow-2xl focus:outline-none focus:ring-2 focus:ring-neon-blue/60"
+                className="group relative h-full flex flex-col bg-[#ffffff03] backdrop-blur-md border border-white/10 rounded-[2rem] overflow-hidden hover:border-neon-blue/50 transition-all duration-500 cursor-pointer shadow-2xl focus:outline-none focus:ring-2 focus:ring-neon-blue/60"
             >
                 {/* Visual Preview Layer */}
-                <div className="relative h-64 overflow-hidden border-b border-white/5 shrink-0">
-                    <div className="absolute inset-0 bg-[#0a0a0f]" />
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,243,255,0.08)_0%,transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity z-10" />
-                    <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[length:20px_20px] z-10" />
-
-                    {/* Project Floating Tech ID */}
-                    <div className="absolute top-5 left-5 flex items-center gap-2 px-3 py-1.5 bg-[#070b14]/80 backdrop-blur-md rounded-full border border-white/10 z-20">
-                        <Code2 size={12} className="text-neon-blue" />
-                        <span className="text-[10px] font-black text-white/60 tracking-widest uppercase">
-                            P-{100 + index}
-                        </span>
-                    </div>
+                <div className="relative aspect-video w-full overflow-hidden border-b border-white/5 shrink-0">
+                    <div className="absolute inset-0 bg-[#070a14]" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,243,255,0.08)_0%,transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none" />
 
                     {/* Top-right Quick Action Badges */}
-                    <div className="absolute top-5 right-5 flex items-center gap-2 z-20">
+                    <div className="absolute top-3 right-3 flex items-center gap-2 z-20">
                         {project.demoUrl && (
                             <a
                                 href={project.demoUrl}
@@ -164,9 +157,9 @@ const ProjectCard = ({ project, index }) => {
                                 rel="noopener noreferrer"
                                 onClick={(e) => e.stopPropagation()}
                                 aria-label={`Live demo for ${project.title}`}
-                                className="p-2.5 rounded-full bg-[#070b14]/80 backdrop-blur-md border border-white/15 text-gray-200 hover:text-neon-blue hover:border-neon-blue/50 transition-all"
+                                className="p-2 rounded-full bg-[#070b14]/85 backdrop-blur-md border border-white/15 text-gray-200 hover:text-neon-blue hover:border-neon-blue/50 transition-all"
                             >
-                                <ExternalLink size={15} />
+                                <ExternalLink size={14} />
                             </a>
                         )}
                         <a
@@ -175,15 +168,15 @@ const ProjectCard = ({ project, index }) => {
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
                             aria-label={`${project.title} GitHub repository`}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#070b14]/80 backdrop-blur-md border border-white/15 text-gray-200 group-hover:border-neon-blue/50 group-hover:text-neon-blue transition-all no-underline text-[11px] font-bold uppercase tracking-wider"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#070b14]/85 backdrop-blur-md border border-white/15 text-gray-200 group-hover:border-neon-blue/50 group-hover:text-neon-blue transition-all no-underline text-[11px] font-bold uppercase tracking-wider"
                         >
-                            <Github size={14} />
+                            <Github size={13} />
                             <span>GitHub</span>
                         </a>
                     </div>
 
-                    {/* Media Base */}
-                    <div className="absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-105">
+                    {/* Media Base or Built-in Blueprint Preview */}
+                    <div className="absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-[1.03]">
                         {project.video ? (
                             <video
                                 src={project.video}
@@ -191,24 +184,37 @@ const ProjectCard = ({ project, index }) => {
                                 loop
                                 muted
                                 playsInline
-                                className="w-full h-full object-cover opacity-75 group-hover:opacity-100 transition-all duration-700"
+                                className="w-full h-full object-cover opacity-95 group-hover:opacity-100 transition-all duration-700"
                             />
-                        ) : (
+                        ) : project.image ? (
                             <img
                                 src={project.image}
                                 alt={project.title}
-                                className="w-full h-full object-cover opacity-75 group-hover:opacity-100 transition-all duration-700"
+                                className="w-full h-full object-cover object-center opacity-95 group-hover:opacity-100 transition-all duration-700"
                             />
+                        ) : (
+                            <div className="w-full h-full flex flex-col items-center justify-center p-6 bg-gradient-to-br from-[#091224] via-[#0c0a1d] to-[#060913]">
+                                <div className="w-14 h-14 rounded-2xl bg-neon-blue/10 border border-neon-blue/25 flex items-center justify-center mb-3 group-hover:border-neon-blue/60 group-hover:shadow-[0_0_25px_rgba(0,243,255,0.2)] transition-all">
+                                    <Terminal size={24} className="text-neon-blue" />
+                                </div>
+                                <span className="font-mono text-xs text-neon-blue/80 tracking-wide truncate max-w-full">
+                                    {GITHUB_USERNAME}/{project.repoName}
+                                </span>
+                            </div>
                         )}
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/35 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#080b14]/65 via-transparent to-transparent pointer-events-none" />
                     </div>
                 </div>
 
                 <div
-                    className="p-7 sm:p-8 flex-1 flex flex-col justify-between gap-6"
-                    style={{ transform: 'translateZ(30px)' }}
+                    className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5"
+                    style={{ transform: 'translateZ(24px)' }}
                 >
-                    <div className="space-y-3">
+                    <div className="space-y-2.5">
+                        <div className="flex items-center gap-2 text-[10px] font-bold text-neon-blue/80 tracking-widest uppercase">
+                            <Code2 size={12} className="text-neon-blue" />
+                            <span>P-{100 + index}</span>
+                        </div>
                         <div className="flex justify-between items-start gap-3">
                             <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight group-hover:text-neon-blue transition-colors break-words min-w-0">
                                 {project.title}
@@ -218,7 +224,7 @@ const ProjectCard = ({ project, index }) => {
                                 size={20}
                             />
                         </div>
-                        <p className="text-gray-400 text-sm font-medium leading-relaxed break-words min-w-0">
+                        <p className="text-gray-400 text-sm font-normal leading-relaxed break-words min-w-0">
                             {project.description}
                         </p>
                     </div>
@@ -227,7 +233,7 @@ const ProjectCard = ({ project, index }) => {
                         {project.tags.map((tag) => (
                             <span
                                 key={tag}
-                                className="text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 bg-white/5 rounded-lg border border-white/10 text-gray-400 group-hover:text-neon-blue group-hover:border-neon-blue/25 transition-all"
+                                className="text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 bg-white/5 rounded-lg border border-white/10 text-gray-400 group-hover:text-neon-blue group-hover:border-neon-blue/25 transition-all"
                             >
                                 {tag}
                             </span>
@@ -252,7 +258,7 @@ const Projects = () => {
             className="py-20 md:py-28 bg-transparent flex items-center justify-center overflow-x-clip w-full"
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full">
-                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-14 md:mb-16 gap-6 w-full">
+                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-12 md:mb-14 gap-6 w-full">
                     <div className="space-y-4">
                         <motion.div
                             initial={{ opacity: 0, x: -20 }}
@@ -274,7 +280,7 @@ const Projects = () => {
                     </div>
                 </div>
 
-                {/* Projects Grid (Main 4 + Expandable Others) */}
+                {/* Projects Grid (Main 4 + Expandable 3 Others) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 w-full">
                     <AnimatePresence>
                         {visibleProjects.map((project, index) => (
@@ -293,7 +299,7 @@ const Projects = () => {
                         initial={{ opacity: 0, y: 16 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.15 }}
-                        className="mt-10 sm:mt-14 flex justify-center"
+                        className="mt-10 sm:mt-12 flex justify-center"
                     >
                         <button
                             type="button"
@@ -368,7 +374,7 @@ const Projects = () => {
                         <div className="p-2 sm:p-4 md:p-6 rounded-2xl bg-black/60 border border-white/5 w-full overflow-x-auto flex justify-center custom-scrollbar relative">
                             <div className="min-w-max">
                                 <GitHubCalendar
-                                    username="RavinduWathsula"
+                                    username={GITHUB_USERNAME}
                                     year={githubYear}
                                     colorScheme="dark"
                                     blockSize={14}
@@ -411,10 +417,10 @@ const Projects = () => {
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true, amount: 0.15 }}
-                    className="mt-12 sm:mt-16 md:mt-20 flex justify-center"
+                    className="mt-12 sm:mt-16 flex justify-center"
                 >
                     <a
-                        href="https://github.com/RavinduWathsula?tab=repositories"
+                        href={`https://github.com/${GITHUB_USERNAME}?tab=repositories`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group relative inline-flex items-center gap-3 px-6 sm:px-10 py-4 sm:py-5 bg-white/5 border border-white/10 rounded-2xl overflow-hidden shadow-2xl hover:border-neon-blue/50 transition-all no-underline"
@@ -423,7 +429,7 @@ const Projects = () => {
                             size={18}
                             className="relative z-10 text-neon-blue"
                         />
-                        <span className="relative z-10 font-black text-xs sm:text-sm uppercase tracking-[0.25em] text-gray-300 group-hover:text-white transition-colors">
+                        <span className="relative z-10 font-black text-xs sm:text-sm uppercase tracking-[0.2em] text-gray-300 group-hover:text-white transition-colors">
                             Explore All Repositories on GitHub
                         </span>
                         <ArrowUpRight
