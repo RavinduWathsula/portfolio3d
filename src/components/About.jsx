@@ -19,42 +19,69 @@ const BIO_PARAGRAPHS = [
     'My engineering focus centers on clean modular architecture, role-based security, and intuitive motion design so every application feels both dependable under the hood and effortless for the user.',
 ]
 
-const StatItem = ({ icon: Icon, value, label, color, glowColor }) => (
-    <div className="flex items-center gap-3 sm:gap-5 group cursor-default min-w-0">
-        <div className="relative flex-shrink-0">
-            <div
-                className={`absolute inset-0 bg-${glowColor === 'neon-blue'
-                        ? 'color-neon-blue'
-                        : glowColor === 'neon-purple'
-                            ? 'color-neon-purple'
-                            : 'amber-400'
-                    }/30 blur-2xl rounded-full animate-glow-pulse`}
-            />
+const STAT_THEMES = {
+    cyan: {
+        borderHover: 'hover:border-neon-blue/45',
+        topBar: 'from-neon-blue/70 via-cyan-300/40 to-transparent',
+        iconBox: 'bg-neon-blue/10 border-neon-blue/25 text-neon-blue group-hover:shadow-[0_0_24px_rgba(0,243,255,0.28)]',
+        valueHover: 'group-hover:text-neon-blue',
+        glow: 'bg-neon-blue/15',
+    },
+    purple: {
+        borderHover: 'hover:border-neon-purple/45',
+        topBar: 'from-neon-purple/75 via-fuchsia-400/40 to-transparent',
+        iconBox: 'bg-neon-purple/10 border-neon-purple/25 text-neon-purple group-hover:shadow-[0_0_24px_rgba(188,19,254,0.28)]',
+        valueHover: 'group-hover:text-neon-purple',
+        glow: 'bg-neon-purple/15',
+    },
+    amber: {
+        borderHover: 'hover:border-amber-400/45',
+        topBar: 'from-amber-400/75 via-orange-300/40 to-transparent',
+        iconBox: 'bg-amber-400/10 border-amber-400/25 text-amber-400 group-hover:shadow-[0_0_24px_rgba(251,191,36,0.28)]',
+        valueHover: 'group-hover:text-amber-300',
+        glow: 'bg-amber-400/15',
+    },
+}
 
-            <div
-                className={`p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.02] border border-white/5 group-hover:border-${glowColor}/40 transition-all duration-700 shadow-2xl relative z-10 overflow-hidden`}
-            >
+const StatItem = ({ icon: Icon, value, label, sublabel, themeKey = 'cyan' }) => {
+    const theme = STAT_THEMES[themeKey]
+    return (
+        <motion.div
+            whileHover={{ y: -4 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+            className={`group relative overflow-hidden rounded-2xl bg-[#070b16]/75 backdrop-blur-md border border-white/10 ${theme.borderHover} p-4 sm:p-5 transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.45)] min-w-0`}
+        >
+            {/* Top accent hairline */}
+            <div className={`absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r ${theme.topBar}`} />
+            {/* Corner ambient glow */}
+            <div className={`pointer-events-none absolute -top-10 -right-10 w-24 h-24 rounded-full blur-2xl opacity-40 group-hover:opacity-90 transition-opacity duration-500 ${theme.glow}`} />
+
+            <div className="relative z-10 flex items-center gap-3.5 sm:gap-4">
                 <div
-                    className={`absolute inset-0 bg-gradient-to-br from-${glowColor}/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700`}
-                />
-                <Icon
-                    className={`text-${color} group-hover:scale-125 group-hover:rotate-12 transition-all duration-700 relative z-10`}
-                    size={18}
-                />
+                    className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl border flex items-center justify-center shrink-0 transition-all duration-500 group-hover:scale-105 ${theme.iconBox}`}
+                >
+                    <Icon className="transition-transform duration-500 group-hover:rotate-6" size={20} />
+                </div>
+
+                <div className="flex flex-col min-w-0">
+                    <span
+                        className={`text-2xl sm:text-3xl font-black text-white leading-none tracking-tight transition-colors duration-300 ${theme.valueHover}`}
+                    >
+                        {value}
+                    </span>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-gray-300 mt-1.5 truncate">
+                        {label}
+                    </span>
+                    {sublabel && (
+                        <span className="text-[10px] font-medium text-gray-500 mt-0.5 truncate">
+                            {sublabel}
+                        </span>
+                    )}
+                </div>
             </div>
-        </div>
-        <div className="flex flex-col min-w-0">
-            <span
-                className={`text-xl sm:text-3xl font-black text-white leading-none tracking-tight group-hover:text-${color} transition-colors duration-500`}
-            >
-                {value}
-            </span>
-            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-gray-500 mt-1 sm:mt-1.5">
-                {label}
-            </span>
-        </div>
-    </div>
-)
+        </motion.div>
+    )
+}
 
 const HolographicCard = ({ rotateX, rotateY }) => {
     return (
@@ -231,52 +258,68 @@ const About = () => {
                         </div>
                     </div>
 
-                    {/* Stats Row */}
+                    {/* Creative Stats & Mindset Strip */}
                     <div className="pt-10 sm:pt-12 md:pt-14 border-t border-white/10">
                         <motion.div
                             initial={{ opacity: 0, y: 24 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 'some' }}
-                            className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 md:gap-10 px-1 sm:px-2"
+                            className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"
                         >
                             <StatItem
                                 icon={Award}
                                 value="2+"
                                 label="Years Coding"
-                                color="neon-blue"
-                                glowColor="neon-blue"
+                                sublabel="Engineering Craft"
+                                themeKey="cyan"
                             />
                             <StatItem
                                 icon={Sparkles}
                                 value="7+"
                                 label="GitHub Projects"
-                                color="neon-purple"
-                                glowColor="neon-purple"
+                                sublabel="Production Builds"
+                                themeKey="purple"
                             />
                             <StatItem
                                 icon={Target}
                                 value="5+"
                                 label="Certificates"
-                                color="amber-400"
-                                glowColor="amber-400"
+                                sublabel="Verified Credentials"
+                                themeKey="amber"
                             />
 
-                            <div className="flex items-center gap-4 group cursor-pointer lg:justify-end">
-                                <div className="text-left lg:text-right">
-                                    <div className="text-[11px] font-bold text-white uppercase tracking-[0.2em] mb-1">
-                                        Always Evolving
+                            <motion.div
+                                whileHover={{ y: -4 }}
+                                transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+                                className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#091224]/85 via-[#0b0d1f]/85 to-[#120921]/85 backdrop-blur-md border border-neon-blue/25 hover:border-neon-blue/55 p-4 sm:p-5 transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.45)] min-w-0"
+                            >
+                                <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-neon-blue via-emerald-400 to-neon-purple" />
+                                <div className="pointer-events-none absolute -bottom-10 -right-10 w-28 h-28 rounded-full bg-emerald-400/10 blur-2xl opacity-60 group-hover:opacity-100 transition-opacity" />
+
+                                <div className="relative z-10 flex items-center justify-between gap-3 h-full">
+                                    <div className="min-w-0">
+                                        <div className="inline-flex items-center gap-1.5 mb-1.5">
+                                            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse" />
+                                            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-400">
+                                                Active Growth
+                                            </span>
+                                        </div>
+                                        <div className="text-sm sm:text-base font-black text-white tracking-tight truncate">
+                                            Always Evolving
+                                        </div>
+                                        <div className="text-[11px] font-semibold text-gray-400 mt-0.5 truncate">
+                                            Full-Stack • AI • 3D Web
+                                        </div>
                                     </div>
-                                    <div className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
-                                        Full-Stack • AI • 3D
+
+                                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-neon-blue/30 bg-neon-blue/10 flex items-center justify-center shrink-0 group-hover:border-neon-blue group-hover:shadow-[0_0_20px_rgba(0,243,255,0.3)] transition-all duration-500">
+                                        <Waves
+                                            className="text-neon-blue group-hover:rotate-180 transition-transform duration-700"
+                                            size={20}
+                                        />
                                     </div>
                                 </div>
-                                <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:border-neon-blue group-hover:bg-neon-blue/5 transition-all duration-500 flex-shrink-0">
-                                    <Waves
-                                        className="text-gray-500 group-hover:text-neon-blue group-hover:rotate-180 transition-all duration-700"
-                                        size={20}
-                                    />
-                                </div>
-                            </div>
+                            </motion.div>
                         </motion.div>
                     </div>
                 </div>
