@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Download, ArrowRight, Mail, Sparkles } from 'lucide-react'
 
-const ROTATING_TITLES = ['SOFTWARE ENGINEER', 'FULL-STACK DEVELOPER', 'MOBILE APP DEVELOPER', 'SYSTEM UI/UX BUILDER                                      '
+const ROTATING_TITLES = ['SOFTWARE ENGINEER', 'FULL-STACK DEVELOPER', 'MOBILE APP DEVELOPER', 'SYSTEM UI/UX BUILDER'
 ];
 
 const Hero = () => {
@@ -31,7 +31,7 @@ const Hero = () => {
     return (
         <section
             id="home"
-            className="min-h-screen flex items-center justify-center pt-24 pb-12 sm:pt-28 md:pb-20"
+            className="hero-section min-h-screen flex items-center justify-center pt-24 pb-12 sm:pt-28 md:pb-20"
         >
             <div className="max-w-container px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
                 {/* Left Side: Profile Picture */}
@@ -39,7 +39,7 @@ const Hero = () => {
                     initial={{ opacity: 0, x: -30 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                    className="lg:col-span-5 relative group flex justify-center lg:justify-end order-2 lg:order-1 min-w-0"
+                    className="lg:col-span-5 relative group flex justify-center lg:justify-end order-1 lg:order-1 min-w-0"
                 >
                     <div className="relative w-56 h-64 sm:w-72 sm:h-80 md:w-80 md:h-[340px] lg:w-[330px] lg:h-[360px] xl:w-[360px] xl:h-[390px] max-w-[85vw]">
                         {/* Ambient Glow & Framing */}
@@ -52,7 +52,9 @@ const Hero = () => {
                             <img
                                 src="/Gemini_Generated_Image_xcdyuhxcdyuhxcdy.png"
                                 alt="Ravindu Wathsula Profile"
-                                className="w-full h-full object-cover transition-transform duration-700 scale-[1.02] group-hover:scale-105"
+                                fetchPriority="high"
+                                decoding="async"
+                                className="w-full h-full object-cover object-[center_30%] transition-transform duration-700 scale-[1.02] group-hover:scale-105"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-[#040711] via-[#040711]/25 to-transparent pointer-events-none" />
 
@@ -84,7 +86,7 @@ const Hero = () => {
                     initial={{ opacity: 0, x: 30 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                    className="lg:col-span-7 text-center lg:text-left order-1 lg:order-2 min-w-0"
+                    className="lg:col-span-7 text-center lg:text-left order-2 lg:order-2 min-w-0"
                 >
                     {/* Professional Status Pill */}
                     <motion.div

@@ -132,6 +132,11 @@
     scroll-margin-top: 24px;
   }
 
+  .hero-section {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
   @media (min-width: 768px) {
     section {
       min-height: 100vh;
