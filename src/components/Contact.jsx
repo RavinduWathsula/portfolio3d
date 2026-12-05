@@ -89,7 +89,7 @@ const InfoCard = ({ icon: IconComponent, title, value, href, index }) => {
         >
             <Tag
                 {...linkProps}
-                className="group relative p-5 rounded-xl border border-white/10 bg-[#ffffff02] backdrop-blur-xl hover:border-neon-blue/40 transition-all duration-300 hover:shadow-lg hover:shadow-neon-blue/10 cursor-pointer block"
+                className="group relative p-5 rounded-xl border border-white/10 bg-[#080b14]/90 backdrop-blur-xl hover:border-neon-blue/40 transition-all duration-300 hover:shadow-lg hover:shadow-neon-blue/10 cursor-pointer block"
             >
                 <div className="flex items-center gap-4">
                     <div className="shrink-0 w-12 h-12 rounded-lg bg-linear-to-br from-neon-blue/10 to-neon-purple/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
@@ -272,7 +272,7 @@ const Contact = () => {
                         transition={{ duration: 0.6 }}
                         className="lg:col-span-3 min-w-0"
                     >
-                        <div className="group relative p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-[2.5rem] border border-white/10 bg-[#ffffff02] backdrop-blur-md shadow-2xl transition-all duration-500">
+                        <div className="group relative p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-[2.5rem] border border-white/10 bg-[#080b14]/90 backdrop-blur-md shadow-2xl transition-all duration-500">
                             <motion.div 
                                 className="pointer-events-none absolute -inset-px rounded-2xl sm:rounded-[2.5rem] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                                 style={{

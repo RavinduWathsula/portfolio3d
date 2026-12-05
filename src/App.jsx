@@ -28,7 +28,7 @@ function App() {
       />
       <Background3D />
       <Navbar />
-      <main className="relative flex flex-col gap-0 w-full">
+      <main className="relative z-10 flex flex-col gap-0 w-full">
         <Hero />
         <About />
         <Education />

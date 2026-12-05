@@ -96,7 +96,7 @@ function DeepStarField({ mouseRef, dotTexture }) {
                         sizeAttenuation={true}
                         depthWrite={false}
                         alphaTest={0.01}
-                        opacity={0.85}
+                        opacity={0.55}
                     />
                 </points>
             </group>
@@ -162,11 +162,11 @@ function MovingWhiteDots({ dotTexture }) {
                     map={dotTexture}
                     transparent
                     color="#ffffff"
-                    size={0.026}
+                    size={0.021}
                     sizeAttenuation={true}
                     depthWrite={false}
                     alphaTest={0.01}
-                    opacity={0.95}
+                    opacity={0.68}
                 />
             </points>
         </group>
@@ -224,11 +224,11 @@ function ColorfulSparkles({ dotTexture }) {
                 map={dotTexture}
                 transparent
                 vertexColors
-                size={0.028}
+                size={0.023}
                 sizeAttenuation={true}
                 depthWrite={false}
                 alphaTest={0.01}
-                opacity={0.78}
+                opacity={0.56}
             />
         </points>
     )
