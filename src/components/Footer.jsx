@@ -54,7 +54,7 @@ const Footer = () => (
                                 aria-label={label}
                                 target={href.startsWith('http') ? '_blank' : undefined}
                                 rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-gray-300 transition-all hover:border-neon-blue/40 hover:bg-neon-blue/10 hover:text-neon-blue"
+                                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/4 text-gray-300 transition-all hover:border-neon-blue/40 hover:bg-neon-blue/10 hover:text-neon-blue"
                             >
                                 <Icon size={18} aria-hidden="true" />
                             </a>

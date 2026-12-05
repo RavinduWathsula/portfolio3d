@@ -387,21 +387,21 @@ const Background3D = () => {
         <div className="fixed inset-0 z-0 bg-[#020309] overflow-hidden pointer-events-none">
             {/* Subtle Multi-Color Aurora Ambient Glow */}
             <div
-                className="absolute -top-[25%] -left-[15%] w-[70vw] h-[70vw] max-w-[950px] max-h-[950px] rounded-full pointer-events-none animate-aurora-1"
+                className="absolute -top-[25%] -left-[15%] w-[70vw] h-[70vw] max-w-237.5 max-h-237.5 rounded-full pointer-events-none animate-aurora-1"
                 style={{
                     background:
                         'radial-gradient(circle, rgba(0,243,255,0.12) 0%, rgba(56,189,248,0.05) 38%, transparent 70%)',
                 }}
             />
             <div
-                className="absolute -top-[10%] -right-[15%] w-[65vw] h-[65vw] max-w-[900px] max-h-[900px] rounded-full pointer-events-none animate-aurora-2"
+                className="absolute -top-[10%] -right-[15%] w-[65vw] h-[65vw] max-w-225 max-h-225 rounded-full pointer-events-none animate-aurora-2"
                 style={{
                     background:
                         'radial-gradient(circle, rgba(188,19,254,0.13) 0%, rgba(139,92,246,0.05) 40%, transparent 70%)',
                 }}
             />
             <div
-                className="absolute -bottom-[25%] left-[15%] w-[75vw] h-[75vw] max-w-[1000px] max-h-[1000px] rounded-full pointer-events-none animate-aurora-3"
+                className="absolute -bottom-[25%] left-[15%] w-[75vw] h-[75vw] max-w-250 max-h-250 rounded-full pointer-events-none animate-aurora-3"
                 style={{
                     background:
                         'radial-gradient(circle, rgba(99,102,241,0.11) 0%, rgba(236,72,153,0.06) 38%, transparent 72%)',

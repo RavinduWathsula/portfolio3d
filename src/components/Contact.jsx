@@ -54,7 +54,7 @@ const ModernInput = ({ label, type = 'text', placeholder, value, onChange, icon:
                             onChange={onChange}
                             onFocus={() => setIsFocused(true)}
                             onBlur={() => setIsFocused(false)}
-                            className={`w-full bg-transparent text-white placeholder-white/30 px-4 py-3 focus:outline-none text-base sm:text-sm font-medium resize-none break-words min-w-0 ${Icon ? 'pl-12' : ''}`}
+                            className={`w-full bg-transparent text-white placeholder-white/30 px-4 py-3 focus:outline-none text-base sm:text-sm font-medium resize-none wrap-break-word min-w-0 ${Icon ? 'pl-12' : ''}`}
                         />
                     ) : (
                         <input
@@ -66,7 +66,7 @@ const ModernInput = ({ label, type = 'text', placeholder, value, onChange, icon:
                             onChange={onChange}
                             onFocus={() => setIsFocused(true)}
                             onBlur={() => setIsFocused(false)}
-                            className={`w-full bg-transparent text-white placeholder-white/30 px-4 py-3 focus:outline-none text-base sm:text-sm font-medium break-words min-w-0 ${Icon ? 'pl-12' : ''}`}
+                            className={`w-full bg-transparent text-white placeholder-white/30 px-4 py-3 focus:outline-none text-base sm:text-sm font-medium wrap-break-word min-w-0 ${Icon ? 'pl-12' : ''}`}
                         />
                     )}
                 </div>
