@@ -1,4 +1,4 @@
-import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react'
+import { ArrowRight, ArrowUp, Github, Linkedin, Mail } from 'lucide-react'
 
 const navLinks = [
     { label: 'About', href: '#about' },
@@ -61,13 +61,13 @@ const Footer = () => (
                         ))}
                     </div>
                     <a href="#contact" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-neon-blue transition-colors hover:text-white">
-                        Let’s work together <span aria-hidden="true">→</span>
+                        Let's work together <ArrowRight size={14} aria-hidden="true" />
                     </a>
                 </div>
             </div>
 
             <div className="flex flex-col gap-3 pt-5 text-xs text-gray-500 sm:flex-row sm:items-center sm:justify-between">
-                <p>© {new Date().getFullYear()} Ravindu Wathsula. All rights reserved.</p>
+                <p>&copy; {new Date().getFullYear()} Ravindu Wathsula. All rights reserved.</p>
                 <a href="#home" className="inline-flex items-center gap-2 transition-colors hover:text-neon-blue">
                     Back to top <ArrowUp size={14} aria-hidden="true" />
                 </a>
