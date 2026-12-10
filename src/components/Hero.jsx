@@ -1,9 +1,13 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Download, ArrowRight, Mail, Sparkles } from 'lucide-react'
+import { Download, ArrowRight, Mail } from 'lucide-react'
 
-const ROTATING_TITLES = ['SOFTWARE ENGINEER', 'FULL-STACK DEVELOPER', 'MOBILE APP DEVELOPER', 'SYSTEM UI/UX BUILDER'
-];
+const ROTATING_TITLES = [
+    'SOFTWARE\nENGINEER',
+    'FULL-STACK\nDEVELOPER',
+    'MOBILE APP\nDEVELOPER',
+    'SYSTEM UI/UX\nBUILDER',
+]
 
 const Hero = () => {
     const [titleIndex, setTitleIndex] = useState(0)
@@ -107,11 +111,11 @@ const Hero = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                            className="text-[clamp(1.42rem,6.3vw,3.75rem)] font-black tracking-tight leading-[1.08] text-white break-words"
+                            className="text-[clamp(1.65rem,6.4vw,3.6rem)] font-black tracking-tight leading-[1.06] text-white"
                         >
                             THE FUTURE <br />
                             <span
-                                className="inline-block max-w-full relative overflow-hidden align-bottom min-h-[2.2em] sm:min-h-[1.22em]"
+                                className="inline-block max-w-full relative overflow-hidden align-bottom min-h-[2.28em]"
                                 style={{ perspective: '900px' }}
                             >
                                 <AnimatePresence mode="wait">
@@ -124,7 +128,7 @@ const Hero = () => {
                                             duration: 0.4,
                                             ease: [0.16, 1, 0.3, 1],
                                         }}
-                                        className="inline-block pr-2 sm:pr-4 pb-1 text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-purple italic animate-gradient-flow bg-[length:200%_auto] drop-shadow-[0_0_24px_rgba(0,243,255,0.28)]"
+                                        className="inline-block whitespace-pre-line pr-2 sm:pr-4 pb-1 text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-white to-neon-purple italic animate-gradient-flow bg-[length:200%_auto] drop-shadow-[0_0_24px_rgba(0,243,255,0.28)]"
                                         style={{ transformOrigin: '50% 50%' }}
                                     >
                                         {ROTATING_TITLES[titleIndex]}
