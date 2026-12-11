@@ -78,7 +78,7 @@ const PROJECTS = [
         description:
             'High-performance immersive personal portfolio featuring 3D elements, smooth scroll animations, and a cyber-neon design system.',
         tags: ['React', 'Three.js', 'Vite', 'Framer Motion'],
-        video: '/assets/projects/Screen Recording 2026-03-06 230704.mp4',
+        video: '/assets/projects/Screen Recording 2026-12-11 221342.mp4',
         githubUrl: 'https://github.com/RavinduWathsula/portfolio3d',
         demoUrl: 'https://portfolio3d-ecru-rho.vercel.app',
     },
