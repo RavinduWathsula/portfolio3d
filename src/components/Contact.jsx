@@ -125,6 +125,10 @@ const Contact = () => {
 
     const handleChange = (field) => (e) => {
         setFormData(prev => ({ ...prev, [field]: e.target.value }));
+        if (status === 'error') {
+            setStatus('idle');
+            setErrorDetail('');
+        }
     };
 
     const buildFormattedMessage = () => [
@@ -176,9 +180,6 @@ const Contact = () => {
             const reason = error?.text || error?.message || 'Could not deliver via EmailJS.';
             setErrorDetail(reason);
             setStatus('error');
-            setTimeout(() => {
-                setStatus('idle');
-            }, 7000);
         }
     };
 
